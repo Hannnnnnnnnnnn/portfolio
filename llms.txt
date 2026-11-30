@@ -228,10 +228,6 @@ Listed at: https://hannnnnnnnnnnn.github.io/portfolio/visual/
 - Packaging, 3D, and Others — https://hannnnnnnnnnnn.github.io/portfolio/others/
   AI banner video for Black Friday; packaging systems for Drby Pet Co and
   Focus Works.
-- God of War: Console-to-Mobile Interface System — https://hannnnnnnnnnnn.github.io/portfolio/god-of-war/
-  Self-directed, July 2022 (2 weeks). Rebuilt the armour and inventory system
-  for mobile, treating the port as an interface problem rather than a
-  resizing exercise.
 
 ## What he works with
 
