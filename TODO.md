@@ -25,6 +25,7 @@ Live: https://hannnnnnnnnnnn.github.io/portfolio/ (GitHub Pages, `main` / root; 
 - [ ] When the header actually launches (owner's call on timing around Black Friday), say so in Outcome, and record the sticky add to cart decision there.
 - [x] Title kept; lead rewritten around the result (Han, 24 Nov): "…put to a three-week A/B test. Mobile add to cart rose 17% — just not through the button I built for it."
 - [x] Hero recordings (24 Nov): recorded by script from the variant theme preview `189168779568` on atacz.ca, analytics and the preview bar blocked; mobile 360×691 at 2x, desktop 1280×690.
+- [ ] ver2 lens (aberration + curved rim) is in the glass demo (27 Nov). When ver2 launches: add its `prefers-reduced-transparency` fallback to the demo, update What's next, and confirm the new Decision 01 paragraph with Han.
 - [ ] Trim `product/header/` (04, also root `work-4.html`) to the homepage, and link the two.
 - [x] Listed 24 Nov (Han): first card on the home page, noindex dropped, canonical + og (`og/work-5.png`), `llms.txt` section first, Pre-order's Next case → 05. The header launches on the store this week.
 - [ ] Decisions 01–02 backgrounds are static captures of atacz.com (23 Oct, header hidden, 1440 + 360). Re-capture if the homepage changes.

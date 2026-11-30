@@ -224,3 +224,18 @@ Run 4 checked the numbers harder and scored 23/32. Earlier fixes all held. Han: 
 **Checks**: sitecheck all ok; 13 pages × 390/800/1024/1440 no overflow, no page errors. 404 verified live.
 
 **Next session**: TODO "Critique follow-ups" — PDP search CTR scope (site-wide, Han deciding), résumé PDF (+51% / +33%). Not done: PLP hero recording shows the counter at 124,887.5 (re-record); root `~/P/work-1.html` still has the old Pairs Well With demo (ask Han whether to sync).
+
+## 2026-11-27 — Header Revamp: the ver2 lens in the glass demo
+
+**Done** (live, `139dacc` on `main` and `case/header-revamp`)
+- Source: theme branch `feature/header-glass-curved-lens`, byte-identical to the `header.liquid` on draft `190697636144` (`2026_11_xx_Header revamp_ver2`).
+- `LensBar` / `LensBox` now split red, green and blue (scale +4 / 0 / −4, screen-blended) before blur 3 + saturate 1.8, as in the theme.
+- Per-box curved rim ported to `js/case.js` 6f2: a map drawn at each box's pixel size (squircle + Snell, index 1.5, after Aceternity UI's Liquid Glass), hung on the box as `--gl-box-filter`. Runs only where `#LensBox[data-rim]` exists (05), so 04 keeps the v1 lens. The theme's MutationObserver is left out: demo boxes never re-render.
+- New paragraph in Decision 01: "A second pass on the lens, after the test."
+- Checked in local Chromium: both menu boxes get their own lens; side by side with the shared lens the rim visibly bends the background (best seen on the desktop box with the tint removed). No console errors, `sitecheck` clean, Pages serves the new markers.
+
+**Not done / open**
+- Han to review the new paragraph's wording (it says what and how, no reason).
+- ver2's `prefers-reduced-transparency` opaque fallback is not in the demo, and What's next still lists it as future. Add both when ver2 launches.
+- The phone frame holds the 80% tint, so the rim barely shows there; the desktop menu box (45%) is where it reads.
+- Hidden boxes in the 02 demo (menu/search/cart) get their map only when opened, the same as the theme.
