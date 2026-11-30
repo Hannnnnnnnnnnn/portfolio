@@ -199,10 +199,19 @@ proposal before anything shipped.
 
 ## Visual work
 
-Earlier work as a graphic designer and UX/UI designer. These pages are
-image-led; each line below is what its page states.
+Seasonal store visuals at Atacz, and earlier work as a graphic designer and
+UX/UI designer. These pages are image-led; each line below is what its page
+states.
 Listed at: https://hannnnnnnnnnnn.github.io/portfolio/visual/
 
+- Atacz Holiday 2026 — https://hannnnnnnnnnnn.github.io/portfolio/atacz-holiday/
+  Sole designer and developer. The Black Friday gift card visual and the
+  popup that carries it (every page except the homepage), and a winter layer
+  for the store: Twist-bag ornaments, drawn after the brand's birthday pins,
+  hang from the logo letters, drop on the first page of a visit and on returns
+  to the homepage, and replay on hover; light snowfall; neither runs for
+  visitors who ask to reduce motion. Snow caps and a frost texture were tried
+  and cut.
 - KITS Black Friday 2025 Campaign — https://hannnnnnnnnnnn.github.io/portfolio/kits-bf/
   Graphic designer at KITS Eyecare. Visual direction for the Black Friday &
   Cyber Monday campaign, built on a high-contrast "Cyberpunk" motion concept
