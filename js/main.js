@@ -129,7 +129,7 @@ if (repelEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
 // fingertip sits at (143,165) when the press lands, 1.27s in.
 const handCards = document.querySelectorAll('a.card');
 if (handCards.length && !reduced && !sessionStorage.getItem('hand-shown')) {
-  const TIP_X = 143, TIP_Y = 165, CLIP_H = 720, PRESS = 1270, AFTER = 220; // ms
+  const TIP_X = 143, TIP_Y = 165, CLIP_H = 720, RATE = 1.4, PRESS = 1270 / RATE, AFTER = 220; // ms; press lands 1.27s into the clip at 1×
   const base = new URL('../assets/video/hand-press', document.currentScript.src);
   const hand = document.createElement('video');
   hand.src = `${base}.${navigator.vendor.startsWith('Apple') ? 'mov' : 'webm'}`; // WebKit can't draw VP9 alpha
@@ -153,7 +153,7 @@ if (handCards.length && !reduced && !sessionStorage.getItem('hand-shown')) {
     skip = () => go(card.href);
     layer.addEventListener('click', skip);
     addEventListener('keydown', skip, { once: true });
-    hand.currentTime = 0;
+    hand.currentTime = 0; hand.playbackRate = RATE;
     const stall = setTimeout(skip, 1500); // clip never started: just go
     hand.play().then(() => { clearTimeout(stall); setTimeout(() => { btn.classList.add('is-pressed'); setTimeout(skip, AFTER); }, PRESS); }, skip);
   });
