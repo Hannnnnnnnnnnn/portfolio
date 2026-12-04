@@ -153,6 +153,7 @@ p { text-wrap: pretty; }
 .home-hero__ai .btn:hover { border-color: var(--ink); color: var(--paper); }
 .home-hero__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 19px; }
 .home-hero__lead { max-width: 30em; }
+[data-repel] span { display: inline-block; }  /* transform needs a box; the repel script moves each letter */
 .home-hero__ai-label { flex-basis: 100%; font: 400 16px/1.03 var(--mono); letter-spacing: -0.72px; color: var(--ink-soft); }  /* label sits above the buttons */
 /* 1280+: hero is a row, so size the group by its buttons (a wrapping flex row would also count the label) and keep it flush right */
 @media (min-width: 1280px) { .home-hero__ai { display: grid; grid-template-columns: repeat(3, auto); } .home-hero__ai-label { grid-column: 1 / -1; } }

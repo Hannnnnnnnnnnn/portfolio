@@ -74,14 +74,17 @@ if (avatar && !reduced) {
   home.addEventListener('pointerleave', () => hover.set(0));
 }
 
-// ---- Hero text: letters near the pointer get heavier (Source Serif 4 is variable, wght 200–900) ----
-// data-proximity="<max weight>,<radius px>". Mouse/trackpad only; touch and reduced-motion keep plain text.
-// Letter centres are measured at rest weight, so a bolder letter nudging its neighbours doesn't feed back.
-const proxEls = document.querySelectorAll('[data-proximity]');
-if (proxEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
+// ---- Hero text reacts to the pointer, letter by letter ----
+// data-proximity="<max weight>,<radius px>": nearby letters get heavier (Source Serif 4 is variable, wght 200–900).
+// data-repel="<max px>,<radius px>": nearby letters slide away from the pointer.
+// Mouse/trackpad only; touch and reduced-motion keep plain text. Letter centres are measured at rest,
+// so a moved or bolder letter doesn't feed back into the distances.
+const reactEls = document.querySelectorAll('[data-proximity], [data-repel]');
+if (reactEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
   const REST = 400, chars = [];
-  for (const el of proxEls) {
-    const [max, radius] = el.dataset.proximity.split(',').map(Number);
+  for (const el of reactEls) {
+    const repel = el.hasAttribute('data-repel');
+    const [max, radius] = (repel ? el.dataset.repel : el.dataset.proximity).split(',').map(Number);
     const text = el.textContent;
     el.setAttribute('aria-label', text);
     el.textContent = '';
@@ -90,7 +93,8 @@ if (proxEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
       const span = document.createElement('span');
       span.textContent = ch; span.setAttribute('aria-hidden', 'true');
       el.append(span);
-      chars.push({ el: span, max, radius, x: 0, y: 0, w: REST, to: REST });
+      // v = [weight] or [dx, dy]; to = where v is easing toward
+      chars.push({ el: span, repel, max, radius, x: 0, y: 0, v: repel ? [0, 0] : [REST], to: repel ? [0, 0] : [REST] });
     }
   }
   const measure = () => chars.forEach(c => { const r = c.el.getBoundingClientRect(); c.x = r.left + r.width / 2 + scrollX; c.y = r.top + r.height / 2 + scrollY; });
@@ -98,16 +102,17 @@ if (proxEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
   const tick = () => {
     let moving = false;
     for (const c of chars) {
-      c.w += (c.to - c.w) * 0.18; // eased follow, also eases letters back after the pointer leaves
-      if (Math.abs(c.to - c.w) < 0.5) c.w = c.to; else moving = true;
-      c.el.style.fontWeight = Math.round(c.w);
+      c.v = c.v.map((v, i) => { const n = v + (c.to[i] - v) * 0.18; if (Math.abs(c.to[i] - n) < 0.1) return c.to[i]; moving = true; return n; }); // eased follow and return
+      if (c.repel) c.el.style.transform = `translate(${c.v[0].toFixed(1)}px, ${c.v[1].toFixed(1)}px)`;
+      else c.el.style.fontWeight = Math.round(c.v[0]);
     }
     raf = moving ? requestAnimationFrame(tick) : 0;
   };
   const aim = (px, py) => {
     for (const c of chars) {
-      const t = Math.max(0, 1 - Math.hypot(px - c.x, py - c.y) / c.radius);
-      c.to = REST + (c.max - REST) * t * t;
+      const dx = c.x - px, dy = c.y - py, d = Math.hypot(dx, dy) || 1;
+      const t = Math.max(0, 1 - d / c.radius) ** 2;
+      c.to = c.repel ? [dx / d * c.max * t, dy / d * c.max * t] : [REST + (c.max - REST) * t];
     }
     if (!raf) raf = requestAnimationFrame(tick);
   };
