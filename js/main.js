@@ -123,12 +123,12 @@ if (repelEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
 }
 
 // ---- Giant hand: the first project a visitor opens, a real hand reaches up and presses its Explore ----
-// Once per browser session; any click or key during it skips straight to the page. Reduced motion,
+// Mouse/trackpad only, once per browser session; any click or key during it skips to the page. Reduced motion,
 // and modifier/middle clicks navigate as normal; a clip that hasn't started within 1.5s gives up.
 // Clip: 320×720, transparent (WebM VP9 alpha for Chrome/Firefox, HEVC alpha for WebKit); the
 // fingertip sits at (143,165) when the press lands, 1.27s in.
 const handCards = document.querySelectorAll('a.card');
-if (handCards.length && !reduced && !sessionStorage.getItem('hand-shown')) {
+if (handCards.length && !reduced && matchMedia('(pointer: fine)').matches && !sessionStorage.getItem('hand-shown')) { // desktop only: phones skip it (Han, 2026-12-04)
   const TIP_X = 143, TIP_Y = 165, CLIP_H = 720, RATE = 1.4, PRESS = 1270 / RATE, AFTER = 220; // ms; press lands 1.27s into the clip at 1×
   const base = new URL('../assets/video/hand-press', document.currentScript.src);
   const hand = document.createElement('video');
