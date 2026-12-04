@@ -74,45 +74,44 @@ if (avatar && !reduced) {
   home.addEventListener('pointerleave', () => hover.set(0));
 }
 
-// ---- Hero text reacts to the pointer, letter by letter ----
-// data-proximity="<max weight>,<radius px>": nearby letters get heavier (Source Serif 4 is variable, wght 200–900).
-// data-repel="<max px>,<radius px>": nearby letters slide away from the pointer.
-// Mouse/trackpad only; touch and reduced-motion keep plain text. Letter centres are measured at rest,
-// so a moved or bolder letter doesn't feed back into the distances.
-const reactEls = document.querySelectorAll('[data-proximity], [data-repel]');
-if (reactEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
+// ---- Hero lead: letters near the pointer get heavier (Source Serif 4 is variable, wght 200–900) ----
+// data-proximity="<max weight>,<radius px>". Mouse/trackpad only; touch and reduced-motion keep plain text.
+// Letter centres are measured at rest weight, so a bolder letter nudging its neighbours doesn't feed back.
+const fine = !reduced && matchMedia('(pointer: fine)').matches;
+const splitLetters = el => {
+  const text = el.textContent, spans = [];
+  el.setAttribute('aria-label', text);
+  el.textContent = '';
+  for (const ch of text) {
+    if (ch === ' ') { el.append(' '); continue; }
+    const span = document.createElement('span');
+    span.textContent = ch; span.setAttribute('aria-hidden', 'true');
+    el.append(span); spans.push(span);
+  }
+  return spans;
+};
+const proxEls = document.querySelectorAll('[data-proximity]');
+if (proxEls.length && fine) {
   const REST = 400, chars = [];
-  for (const el of reactEls) {
-    const repel = el.hasAttribute('data-repel');
-    const [max, radius] = (repel ? el.dataset.repel : el.dataset.proximity).split(',').map(Number);
-    const text = el.textContent;
-    el.setAttribute('aria-label', text);
-    el.textContent = '';
-    for (const ch of text) {
-      if (ch === ' ') { el.append(' '); continue; }
-      const span = document.createElement('span');
-      span.textContent = ch; span.setAttribute('aria-hidden', 'true');
-      el.append(span);
-      // v = [weight] or [dx, dy]; to = where v is easing toward
-      chars.push({ el: span, repel, max, radius, x: 0, y: 0, v: repel ? [0, 0] : [REST], to: repel ? [0, 0] : [REST] });
-    }
+  for (const el of proxEls) {
+    const [max, radius] = el.dataset.proximity.split(',').map(Number);
+    for (const span of splitLetters(el)) chars.push({ el: span, max, radius, x: 0, y: 0, w: REST, to: REST });
   }
   const measure = () => chars.forEach(c => { const r = c.el.getBoundingClientRect(); c.x = r.left + r.width / 2 + scrollX; c.y = r.top + r.height / 2 + scrollY; });
   let raf = 0;
   const tick = () => {
     let moving = false;
     for (const c of chars) {
-      c.v = c.v.map((v, i) => { const n = v + (c.to[i] - v) * 0.18; if (Math.abs(c.to[i] - n) < 0.1) return c.to[i]; moving = true; return n; }); // eased follow and return
-      if (c.repel) c.el.style.transform = `translate(${c.v[0].toFixed(1)}px, ${c.v[1].toFixed(1)}px)`;
-      else c.el.style.fontWeight = Math.round(c.v[0]);
+      c.w += (c.to - c.w) * 0.18; // eased follow, also eases letters back after the pointer leaves
+      if (Math.abs(c.to - c.w) < 0.5) c.w = c.to; else moving = true;
+      c.el.style.fontWeight = Math.round(c.w);
     }
     raf = moving ? requestAnimationFrame(tick) : 0;
   };
   const aim = (px, py) => {
     for (const c of chars) {
-      const dx = c.x - px, dy = c.y - py, d = Math.hypot(dx, dy) || 1;
-      const t = Math.max(0, 1 - d / c.radius) ** 2;
-      c.to = c.repel ? [dx / d * c.max * t, dy / d * c.max * t] : [REST + (c.max - REST) * t];
+      const t = Math.max(0, 1 - Math.hypot(px - c.x, py - c.y) / c.radius);
+      c.to = REST + (c.max - REST) * t * t;
     }
     if (!raf) raf = requestAnimationFrame(tick);
   };
@@ -120,4 +119,64 @@ if (reactEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
   addEventListener('resize', measure);
   addEventListener('pointermove', e => aim(e.pageX, e.pageY), { passive: true });
   document.documentElement.addEventListener('pointerleave', () => aim(-1e4, -1e4));
+}
+
+// ---- Hero title: the pointer drags square blocks of the lettering, which then settle back ----
+// data-pixel="<cell px>,<radius px>". The heading is redrawn on a canvas laid over it (the real text
+// stays in the DOM, transparent, for selection and screen readers). Each cell carries an offset that the
+// pointer's velocity pushes and that decays every frame; a frame copies every cell from its offset.
+const pixEl = document.querySelector('[data-pixel]');
+if (pixEl && fine) {
+  const [CELL, RADIUS] = pixEl.dataset.pixel.split(',').map(Number), PAD = 48, PUSH = 1.1, DECAY = 0.9;
+  const spans = splitLetters(pixEl);
+  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  const src = document.createElement('canvas'), sctx = src.getContext('2d');
+  const ink = getComputedStyle(pixEl).color; // read before .is-pixel makes the DOM text transparent
+  canvas.className = 'pixel-canvas'; canvas.setAttribute('aria-hidden', 'true');
+  pixEl.classList.add('is-pixel'); pixEl.append(canvas);
+  let W = 0, H = 0, cols = 0, rows = 0, off = new Float32Array(0), dpr = 1, raf = 0, last = null;
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = (r * cols + c) * 2, x = c * CELL, y = r * CELL;
+      ctx.drawImage(src, x * dpr, y * dpr, CELL * dpr, CELL * dpr, x + Math.round(off[i]), y + Math.round(off[i + 1]), CELL, CELL); // whole px: no hairline seams
+    }
+  };
+  const build = () => {
+    const box = pixEl.getBoundingClientRect(), cs = getComputedStyle(pixEl);
+    dpr = devicePixelRatio || 1; W = Math.ceil(box.width) + PAD * 2; H = Math.ceil(box.height) + PAD * 2;
+    for (const cv of [canvas, src]) { cv.width = W * dpr; cv.height = H * dpr; }
+    canvas.style.cssText = `left:${-PAD}px;top:${-PAD}px;width:${W}px;height:${H}px`;
+    cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); off = new Float32Array(cols * rows * 2);
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0); sctx.clearRect(0, 0, W, H);
+    sctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; sctx.fillStyle = ink;
+    const m = sctx.measureText('Hg'), asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+    for (const s of spans) { // each letter where the browser laid it out, so kerning/spacing match the DOM text
+      const r = s.getBoundingClientRect();
+      sctx.fillText(s.textContent, r.left - box.left + PAD, r.top - box.top + PAD + (r.height - asc - desc) / 2 + asc);
+    }
+    draw();
+  };
+  const tick = () => {
+    let moving = false;
+    for (let i = 0; i < off.length; i++) { off[i] *= DECAY; if (Math.abs(off[i]) < 0.05) off[i] = 0; else moving = true; }
+    draw();
+    raf = moving ? requestAnimationFrame(tick) : 0;
+  };
+  addEventListener('pointermove', e => {
+    const box = canvas.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    const prev = last; last = { x, y };
+    if (!prev || x < -RADIUS || y < -RADIUS || x > W + RADIUS || y > H + RADIUS) return;
+    const vx = x - prev.x, vy = y - prev.y;
+    for (let r = Math.max(0, Math.floor((y - RADIUS) / CELL)); r < Math.min(rows, Math.ceil((y + RADIUS) / CELL)); r++)
+      for (let c = Math.max(0, Math.floor((x - RADIUS) / CELL)); c < Math.min(cols, Math.ceil((x + RADIUS) / CELL)); c++) {
+        const t = 1 - Math.hypot(c * CELL + CELL / 2 - x, r * CELL + CELL / 2 - y) / RADIUS;
+        if (t <= 0) continue;
+        const i = (r * cols + c) * 2;
+        off[i] += vx * PUSH * t; off[i + 1] += vy * PUSH * t;
+      }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+  document.fonts.ready.then(build);
+  addEventListener('resize', build);
 }
