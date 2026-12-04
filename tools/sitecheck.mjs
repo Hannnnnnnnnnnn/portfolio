@@ -50,7 +50,7 @@ await browser.close();
 const css = readFileSync(join(ROOT, 'css/style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '');
 const cssClasses = new Set([...css.matchAll(/\.([a-z][\w-]*)/gi)].map(m => m[1]).filter(c => !/^\d/.test(c)));
 const htmlAll = pages.map(p => readFileSync(join(ROOT, p), 'utf8')).join('\n') + readFileSync(join(ROOT, 'js/main.js'), 'utf8');
-const used = new Set([...htmlAll.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).concat(['js', 'is-in', 'no-anim']));
+const used = new Set([...htmlAll.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).concat(['js', 'is-in', 'no-anim', 'is-pixel', 'pixel-canvas', 'hand', 'hand__clip', 'is-pressed']));
 const unused = [...cssClasses].filter(c => !used.has(c));
 say(!unused.length, `unused CSS classes: ${unused.join(', ') || 'none'}`);
 console.log(problems ? `\n${problems} problem(s)` : '\nall checks passed');
