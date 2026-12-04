@@ -73,3 +73,36 @@ if (avatar && !reduced) {
   home.addEventListener('pointerenter', () => hover.set(-30));
   home.addEventListener('pointerleave', () => hover.set(0));
 }
+
+// ---- Hero title: letters near the pointer get heavier (Source Serif 4 is variable, wght 200–900) ----
+// Mouse/trackpad only; touch and reduced-motion keep the plain heading. Letter centres are measured
+// at rest weight, so a bolder letter nudging its neighbours doesn't feed back into the distances.
+const prox = document.querySelector('[data-proximity]');
+if (prox && !reduced && matchMedia('(pointer: fine)').matches) {
+  const REST = 400, MAX = 800, RADIUS = 140; // px of pointer influence
+  prox.setAttribute('aria-label', prox.textContent);
+  prox.innerHTML = [...prox.textContent].map(ch => ch === ' ' ? ' ' : `<span aria-hidden="true">${ch}</span>`).join('');
+  const chars = [...prox.querySelectorAll('span')].map(el => ({ el, x: 0, y: 0, w: REST, to: REST }));
+  const measure = () => chars.forEach(c => { const r = c.el.getBoundingClientRect(); c.x = r.left + r.width / 2 + scrollX; c.y = r.top + r.height / 2 + scrollY; });
+  let raf = 0;
+  const tick = () => {
+    let moving = false;
+    for (const c of chars) {
+      c.w += (c.to - c.w) * 0.18; // eased follow, also eases letters back after the pointer leaves
+      if (Math.abs(c.to - c.w) < 0.5) c.w = c.to; else moving = true;
+      c.el.style.fontWeight = Math.round(c.w);
+    }
+    raf = moving ? requestAnimationFrame(tick) : 0;
+  };
+  const aim = (px, py) => {
+    for (const c of chars) {
+      const t = Math.max(0, 1 - Math.hypot(px - c.x, py - c.y) / RADIUS);
+      c.to = REST + (MAX - REST) * t * t;
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  };
+  document.fonts.ready.then(measure);
+  addEventListener('resize', measure);
+  addEventListener('pointermove', e => aim(e.pageX, e.pageY), { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => aim(-1e4, -1e4));
+}
