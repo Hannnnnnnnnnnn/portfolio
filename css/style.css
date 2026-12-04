@@ -119,7 +119,7 @@ p { text-wrap: pretty; }
 /* Giant hand overlay (main.js): covers the page while the clip plays; a click on it skips */
 .hand { position: fixed; inset: 0; z-index: 10001; overflow: hidden; cursor: pointer; visibility: hidden; pointer-events: none; }
 .hand.is-on { visibility: visible; pointer-events: auto; }
-.hand__clip { position: absolute; height: auto; pointer-events: none; }
+.hand__clip { position: absolute; height: auto; max-width: none; pointer-events: none; } /* main.js sizes it; the global video max-width would shrink it on phones and miss the button */
 .btn svg { width: 24px; height: 23.04px; fill: currentColor; flex-shrink: 0; }
 
 /* ---------- footer ---------- */
