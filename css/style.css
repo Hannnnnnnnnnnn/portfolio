@@ -115,6 +115,10 @@ p { text-wrap: pretty; }
 .btn, .nav__links a { padding-right: calc(var(--btn-pad, 0px) + 0.72px); }
 .nav__links a:is(:hover, :focus-visible) { text-decoration: var(--ul); text-underline-offset: var(--ul-offset); }
 .btn:hover { background: var(--ink); color: var(--paper); }
+.btn.is-pressed { background: var(--ink); color: var(--paper); transform: scale(.94); }
+/* Giant hand overlay (main.js): covers the page while the clip plays; a click on it skips */
+.hand { position: fixed; inset: 0; z-index: 10001; overflow: hidden; cursor: pointer; }
+.hand__clip { position: absolute; height: auto; pointer-events: none; }
 .btn svg { width: 24px; height: 23.04px; fill: currentColor; flex-shrink: 0; }
 
 /* ---------- footer ---------- */

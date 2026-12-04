@@ -180,3 +180,40 @@ if (pixEl && fine) {
   document.fonts.ready.then(build);
   addEventListener('resize', build);
 }
+
+// ---- Giant hand: the first project a visitor opens, a real hand reaches up and presses its Explore ----
+// Once per browser session; any click or key during it skips straight to the page. Reduced motion,
+// modifier/middle clicks, and a clip that isn't ready yet all navigate as normal.
+// Clip: 320×720, transparent (WebM VP9 alpha for Chrome/Firefox, HEVC alpha for WebKit); the
+// fingertip sits at (143,165) when the press lands, 1.27s in.
+const handCards = document.querySelectorAll('a.card');
+if (handCards.length && !reduced && !sessionStorage.getItem('hand-shown')) {
+  const TIP_X = 143, TIP_Y = 165, CLIP_H = 720, PRESS = 1270, AFTER = 220; // ms
+  const base = new URL('../assets/video/hand-press', document.currentScript.src);
+  const hand = document.createElement('video');
+  hand.src = `${base}.${navigator.vendor.startsWith('Apple') ? 'mov' : 'webm'}`; // WebKit can't draw VP9 alpha
+  Object.assign(hand, { muted: true, playsInline: true, preload: 'auto' });
+  hand.className = 'hand__clip'; hand.setAttribute('aria-hidden', 'true');
+  const layer = document.createElement('div');
+  layer.className = 'hand'; layer.append(hand);
+  let going = false, skip = null;
+  const go = href => { if (!going) { going = true; location.href = href; } };
+  for (const card of handCards) card.addEventListener('click', e => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || hand.readyState < 3 || sessionStorage.getItem('hand-shown')) return;
+    e.preventDefault();
+    sessionStorage.setItem('hand-shown', '1');
+    const btn = card.querySelector('.btn') || card, r = btn.getBoundingClientRect();
+    const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+    // arm reaches the bottom edge when it can; clamped so a low button still gets a big hand
+    const s = Math.min(3.5, Math.max(1.6, (innerHeight - ty) / (CLIP_H - TIP_Y)));
+    hand.style.cssText = `width:${320 * s}px;left:${tx - TIP_X * s}px;top:${ty - TIP_Y * s}px`;
+    document.body.append(layer);
+    skip = () => go(card.href);
+    layer.addEventListener('click', skip);
+    addEventListener('keydown', skip, { once: true });
+    hand.currentTime = 0;
+    hand.play().then(() => setTimeout(() => { btn.classList.add('is-pressed'); setTimeout(skip, AFTER); }, PRESS), skip);
+  });
+  // a page restored from the back/forward cache still shows the hand; clear it
+  addEventListener('pageshow', e => { if (e.persisted) { layer.remove(); going = false; removeEventListener('keydown', skip); document.querySelectorAll('.is-pressed').forEach(b => b.classList.remove('is-pressed')); } });
+}
