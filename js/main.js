@@ -74,44 +74,45 @@ if (avatar && !reduced) {
   home.addEventListener('pointerleave', () => hover.set(0));
 }
 
-// ---- Hero lead: letters near the pointer get heavier (Source Serif 4 is variable, wght 200–900) ----
-// data-proximity="<max weight>,<radius px>". Mouse/trackpad only; touch and reduced-motion keep plain text.
-// Letter centres are measured at rest weight, so a bolder letter nudging its neighbours doesn't feed back.
-const fine = !reduced && matchMedia('(pointer: fine)').matches;
-const splitLetters = el => {
-  const text = el.textContent, spans = [];
-  el.setAttribute('aria-label', text);
-  el.textContent = '';
-  for (const ch of text) {
-    if (ch === ' ') { el.append(' '); continue; }
-    const span = document.createElement('span');
-    span.textContent = ch; span.setAttribute('aria-hidden', 'true');
-    el.append(span); spans.push(span);
+// ---- Hero text: letters slide away from the pointer, then ease back ----
+// data-repel="<max px>,<radius px>". Transforms only, so nothing reflows or changes width.
+// Words stay unbreakable (each letter is an inline-block, which would otherwise allow mid-word wraps).
+// Mouse/trackpad only; touch and reduced-motion keep plain text. Letter centres are measured at rest.
+const repelEls = document.querySelectorAll('[data-repel]');
+if (repelEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
+  const chars = [];
+  for (const el of repelEls) {
+    const [max, radius] = el.dataset.repel.split(',').map(Number), text = el.textContent;
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    text.split(' ').forEach((word, i) => {
+      if (i) el.append(' ');
+      const w = document.createElement('span');
+      w.className = 'repel-word'; w.setAttribute('aria-hidden', 'true');
+      for (const ch of word) {
+        const span = document.createElement('span');
+        span.textContent = ch; w.append(span);
+        chars.push({ el: span, max, radius, x: 0, y: 0, dx: 0, dy: 0, tx: 0, ty: 0 });
+      }
+      el.append(w);
+    });
   }
-  return spans;
-};
-const proxEls = document.querySelectorAll('[data-proximity]');
-if (proxEls.length && fine) {
-  const REST = 400, chars = [];
-  for (const el of proxEls) {
-    const [max, radius] = el.dataset.proximity.split(',').map(Number);
-    for (const span of splitLetters(el)) chars.push({ el: span, max, radius, x: 0, y: 0, w: REST, to: REST });
-  }
-  const measure = () => chars.forEach(c => { const r = c.el.getBoundingClientRect(); c.x = r.left + r.width / 2 + scrollX; c.y = r.top + r.height / 2 + scrollY; });
+  const measure = () => chars.forEach(c => { const r = c.el.getBoundingClientRect(); c.x = r.left + r.width / 2 - c.dx + scrollX; c.y = r.top + r.height / 2 - c.dy + scrollY; });
   let raf = 0;
   const tick = () => {
     let moving = false;
     for (const c of chars) {
-      c.w += (c.to - c.w) * 0.18; // eased follow, also eases letters back after the pointer leaves
-      if (Math.abs(c.to - c.w) < 0.5) c.w = c.to; else moving = true;
-      c.el.style.fontWeight = Math.round(c.w);
+      c.dx += (c.tx - c.dx) * 0.2; c.dy += (c.ty - c.dy) * 0.2; // eased follow, also eases letters home
+      if (Math.abs(c.tx - c.dx) < 0.1 && Math.abs(c.ty - c.dy) < 0.1) { c.dx = c.tx; c.dy = c.ty; } else moving = true;
+      c.el.style.transform = c.dx || c.dy ? `translate(${c.dx.toFixed(1)}px, ${c.dy.toFixed(1)}px)` : '';
     }
     raf = moving ? requestAnimationFrame(tick) : 0;
   };
   const aim = (px, py) => {
     for (const c of chars) {
-      const t = Math.max(0, 1 - Math.hypot(px - c.x, py - c.y) / c.radius);
-      c.to = REST + (c.max - REST) * t * t;
+      const dx = c.x - px, dy = c.y - py, d = Math.hypot(dx, dy) || 1, t = Math.max(0, 1 - d / c.radius);
+      const push = c.max * Math.sqrt(t); // sqrt: letters well inside the radius are pushed nearly the full distance
+      c.tx = dx / d * push; c.ty = dy / d * push;
     }
     if (!raf) raf = requestAnimationFrame(tick);
   };
@@ -121,69 +122,9 @@ if (proxEls.length && fine) {
   document.documentElement.addEventListener('pointerleave', () => aim(-1e4, -1e4));
 }
 
-// ---- Hero title: the pointer drags square blocks of the lettering, which then settle back ----
-// data-pixel="<cell px>,<radius px>". The heading is redrawn on a canvas laid over it (the real text
-// stays in the DOM, transparent, for selection and screen readers). Each cell carries an offset that the
-// pointer's velocity pushes and that decays every frame; a frame copies every cell from its offset.
-const pixEl = document.querySelector('[data-pixel]');
-if (pixEl && fine) {
-  const [CELL, RADIUS] = pixEl.dataset.pixel.split(',').map(Number), PAD = 48, PUSH = 1.1, DECAY = 0.9;
-  const spans = splitLetters(pixEl);
-  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
-  const src = document.createElement('canvas'), sctx = src.getContext('2d');
-  const ink = getComputedStyle(pixEl).color; // read before .is-pixel makes the DOM text transparent
-  canvas.className = 'pixel-canvas'; canvas.setAttribute('aria-hidden', 'true');
-  pixEl.classList.add('is-pixel'); pixEl.append(canvas);
-  let W = 0, H = 0, cols = 0, rows = 0, off = new Float32Array(0), dpr = 1, raf = 0, last = null;
-  const draw = () => {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const i = (r * cols + c) * 2, x = c * CELL, y = r * CELL;
-      ctx.drawImage(src, x * dpr, y * dpr, CELL * dpr, CELL * dpr, x + Math.round(off[i]), y + Math.round(off[i + 1]), CELL, CELL); // whole px: no hairline seams
-    }
-  };
-  const build = () => {
-    const box = pixEl.getBoundingClientRect(), cs = getComputedStyle(pixEl);
-    dpr = devicePixelRatio || 1; W = Math.ceil(box.width) + PAD * 2; H = Math.ceil(box.height) + PAD * 2;
-    for (const cv of [canvas, src]) { cv.width = W * dpr; cv.height = H * dpr; }
-    canvas.style.cssText = `left:${-PAD}px;top:${-PAD}px;width:${W}px;height:${H}px`;
-    cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); off = new Float32Array(cols * rows * 2);
-    sctx.setTransform(dpr, 0, 0, dpr, 0, 0); sctx.clearRect(0, 0, W, H);
-    sctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; sctx.fillStyle = ink;
-    const m = sctx.measureText('Hg'), asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
-    for (const s of spans) { // each letter where the browser laid it out, so kerning/spacing match the DOM text
-      const r = s.getBoundingClientRect();
-      sctx.fillText(s.textContent, r.left - box.left + PAD, r.top - box.top + PAD + (r.height - asc - desc) / 2 + asc);
-    }
-    draw();
-  };
-  const tick = () => {
-    let moving = false;
-    for (let i = 0; i < off.length; i++) { off[i] *= DECAY; if (Math.abs(off[i]) < 0.05) off[i] = 0; else moving = true; }
-    draw();
-    raf = moving ? requestAnimationFrame(tick) : 0;
-  };
-  addEventListener('pointermove', e => {
-    const box = canvas.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
-    const prev = last; last = { x, y };
-    if (!prev || x < -RADIUS || y < -RADIUS || x > W + RADIUS || y > H + RADIUS) return;
-    const vx = x - prev.x, vy = y - prev.y;
-    for (let r = Math.max(0, Math.floor((y - RADIUS) / CELL)); r < Math.min(rows, Math.ceil((y + RADIUS) / CELL)); r++)
-      for (let c = Math.max(0, Math.floor((x - RADIUS) / CELL)); c < Math.min(cols, Math.ceil((x + RADIUS) / CELL)); c++) {
-        const t = 1 - Math.hypot(c * CELL + CELL / 2 - x, r * CELL + CELL / 2 - y) / RADIUS;
-        if (t <= 0) continue;
-        const i = (r * cols + c) * 2;
-        off[i] += vx * PUSH * t; off[i + 1] += vy * PUSH * t;
-      }
-    if (!raf) raf = requestAnimationFrame(tick);
-  }, { passive: true });
-  document.fonts.ready.then(build);
-  addEventListener('resize', build);
-}
-
 // ---- Giant hand: the first project a visitor opens, a real hand reaches up and presses its Explore ----
 // Once per browser session; any click or key during it skips straight to the page. Reduced motion,
-// modifier/middle clicks, and a clip that isn't ready yet all navigate as normal.
+// and modifier/middle clicks navigate as normal; a clip that hasn't started within 1.5s gives up.
 // Clip: 320×720, transparent (WebM VP9 alpha for Chrome/Firefox, HEVC alpha for WebKit); the
 // fingertip sits at (143,165) when the press lands, 1.27s in.
 const handCards = document.querySelectorAll('a.card');
@@ -196,24 +137,26 @@ if (handCards.length && !reduced && !sessionStorage.getItem('hand-shown')) {
   hand.className = 'hand__clip'; hand.setAttribute('aria-hidden', 'true');
   const layer = document.createElement('div');
   layer.className = 'hand'; layer.append(hand);
+  document.body.append(layer); // in the DOM from the start (hidden) so the browser buffers and decodes it
   let going = false, skip = null;
   const go = href => { if (!going) { going = true; location.href = href; } };
   for (const card of handCards) card.addEventListener('click', e => {
-    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || hand.readyState < 3 || sessionStorage.getItem('hand-shown')) return;
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || sessionStorage.getItem('hand-shown')) return;
     e.preventDefault();
     sessionStorage.setItem('hand-shown', '1');
     const btn = card.querySelector('.btn') || card, r = btn.getBoundingClientRect();
     const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
-    // arm reaches the bottom edge when it can; clamped so a low button still gets a big hand
-    const s = Math.min(3.5, Math.max(1.6, (innerHeight - ty) / (CLIP_H - TIP_Y)));
+    // giant: at least 2.8× the clip, more when the arm needs it to reach the bottom edge
+    const s = Math.min(5, Math.max(2.8, (innerHeight - ty) / (CLIP_H - TIP_Y)));
     hand.style.cssText = `width:${320 * s}px;left:${tx - TIP_X * s}px;top:${ty - TIP_Y * s}px`;
-    document.body.append(layer);
+    layer.classList.add('is-on');
     skip = () => go(card.href);
     layer.addEventListener('click', skip);
     addEventListener('keydown', skip, { once: true });
     hand.currentTime = 0;
-    hand.play().then(() => setTimeout(() => { btn.classList.add('is-pressed'); setTimeout(skip, AFTER); }, PRESS), skip);
+    const stall = setTimeout(skip, 1500); // clip never started: just go
+    hand.play().then(() => { clearTimeout(stall); setTimeout(() => { btn.classList.add('is-pressed'); setTimeout(skip, AFTER); }, PRESS); }, skip);
   });
   // a page restored from the back/forward cache still shows the hand; clear it
-  addEventListener('pageshow', e => { if (e.persisted) { layer.remove(); going = false; removeEventListener('keydown', skip); document.querySelectorAll('.is-pressed').forEach(b => b.classList.remove('is-pressed')); } });
+  addEventListener('pageshow', e => { if (e.persisted) { layer.classList.remove('is-on'); going = false; removeEventListener('keydown', skip); document.querySelectorAll('.is-pressed').forEach(b => b.classList.remove('is-pressed')); } });
 }
