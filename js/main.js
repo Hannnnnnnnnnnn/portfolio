@@ -146,8 +146,8 @@ if (handCards.length && !reduced && !sessionStorage.getItem('hand-shown')) {
     sessionStorage.setItem('hand-shown', '1');
     const btn = card.querySelector('.btn') || card, r = btn.getBoundingClientRect();
     const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
-    // giant: at least 2.8× the clip, more when the arm needs it to reach the bottom edge
-    const s = Math.min(5, Math.max(2.8, (innerHeight - ty) / (CLIP_H - TIP_Y)));
+    // giant: at least 2.2× the clip, more when the arm needs it to reach the bottom edge
+    const s = Math.min(4, Math.max(2.2, (innerHeight - ty) / (CLIP_H - TIP_Y)));
     hand.style.cssText = `width:${320 * s}px;left:${tx - TIP_X * s}px;top:${ty - TIP_Y * s}px`;
     layer.classList.add('is-on');
     skip = () => go(card.href);
