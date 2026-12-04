@@ -74,15 +74,25 @@ if (avatar && !reduced) {
   home.addEventListener('pointerleave', () => hover.set(0));
 }
 
-// ---- Hero title: letters near the pointer get heavier (Source Serif 4 is variable, wght 200–900) ----
-// Mouse/trackpad only; touch and reduced-motion keep the plain heading. Letter centres are measured
-// at rest weight, so a bolder letter nudging its neighbours doesn't feed back into the distances.
-const prox = document.querySelector('[data-proximity]');
-if (prox && !reduced && matchMedia('(pointer: fine)').matches) {
-  const REST = 400, MAX = 800, RADIUS = 140; // px of pointer influence
-  prox.setAttribute('aria-label', prox.textContent);
-  prox.innerHTML = [...prox.textContent].map(ch => ch === ' ' ? ' ' : `<span aria-hidden="true">${ch}</span>`).join('');
-  const chars = [...prox.querySelectorAll('span')].map(el => ({ el, x: 0, y: 0, w: REST, to: REST }));
+// ---- Hero text: letters near the pointer get heavier (Source Serif 4 is variable, wght 200–900) ----
+// data-proximity="<max weight>,<radius px>". Mouse/trackpad only; touch and reduced-motion keep plain text.
+// Letter centres are measured at rest weight, so a bolder letter nudging its neighbours doesn't feed back.
+const proxEls = document.querySelectorAll('[data-proximity]');
+if (proxEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
+  const REST = 400, chars = [];
+  for (const el of proxEls) {
+    const [max, radius] = el.dataset.proximity.split(',').map(Number);
+    const text = el.textContent;
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    for (const ch of text) {
+      if (ch === ' ') { el.append(' '); continue; }
+      const span = document.createElement('span');
+      span.textContent = ch; span.setAttribute('aria-hidden', 'true');
+      el.append(span);
+      chars.push({ el: span, max, radius, x: 0, y: 0, w: REST, to: REST });
+    }
+  }
   const measure = () => chars.forEach(c => { const r = c.el.getBoundingClientRect(); c.x = r.left + r.width / 2 + scrollX; c.y = r.top + r.height / 2 + scrollY; });
   let raf = 0;
   const tick = () => {
@@ -96,8 +106,8 @@ if (prox && !reduced && matchMedia('(pointer: fine)').matches) {
   };
   const aim = (px, py) => {
     for (const c of chars) {
-      const t = Math.max(0, 1 - Math.hypot(px - c.x, py - c.y) / RADIUS);
-      c.to = REST + (MAX - REST) * t * t;
+      const t = Math.max(0, 1 - Math.hypot(px - c.x, py - c.y) / c.radius);
+      c.to = REST + (c.max - REST) * t * t;
     }
     if (!raf) raf = requestAnimationFrame(tick);
   };
