@@ -239,3 +239,11 @@ Run 4 checked the numbers harder and scored 23/32. Earlier fixes all held. Han: 
 - ver2's `prefers-reduced-transparency` opaque fallback is not in the demo, and What's next still lists it as future. Add both when ver2 launches.
 - The phone frame holds the 80% tint, so the rim barely shows there; the desktop menu box (45%) is where it reads.
 - Hidden boxes in the 02 demo (menu/search/cart) get their map only when opened, the same as the theme.
+
+## 2026-12-09 — PDP numbers re-checked against live data
+
+Source: the leadership year-in-review deck re-check (Figma `826EqFSMdWvb53jTSrgGf1`, slides 19–21).
+- Search Console (`https://atacz.com/`, device, Feb 25–Mar 31 vs Apr 1–May 5 2026) re-pulled: mobile 7.47% → **10.14% (+36%)**, desktop 7.34% (+35%), tablet 7.58% (+42%), mobile position 4.48; product snippets 2.59% → 3.27% unchanged. Google restated the after window since the May report (9.97%). Hero metric and table updated, with a one-line note under the table.
+- "Cart sessions finishing checkout 20.8% → 25.3%" was mislabelled: it is Shopify `sessions_that_completed_checkout ÷ sessions_that_reached_checkout` (189/909 → 204/806). Completed ÷ added to cart is 12.2% → 15.0%. Wording now "sessions that reached checkout and finished it"; "Cart completion" → "Checkout completion". Same in `llms.txt`.
+- Unchanged and confirmed: conversion 0.284% → 0.349% (+23%), cart rate flat, after window ~12% lighter. Clarity figures (scroll, dead clicks) can't be re-queried.
+- Not done: résumé PDF still says +33% (TODO).
