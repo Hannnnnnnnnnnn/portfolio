@@ -247,3 +247,4 @@ Source: the leadership year-in-review deck re-check (Figma `826EqFSMdWvb53jTSrgG
 - "Cart sessions finishing checkout 20.8% → 25.3%" was mislabelled: it is Shopify `sessions_that_completed_checkout ÷ sessions_that_reached_checkout` (189/909 → 204/806). Completed ÷ added to cart is 12.2% → 15.0%. Wording now "sessions that reached checkout and finished it"; "Cart completion" → "Checkout completion". Same in `llms.txt`.
 - Unchanged and confirmed: conversion 0.284% → 0.349% (+23%), cart rate flat, after window ~12% lighter. Clarity figures (scroll, dead clicks) can't be re-queried.
 - Not done: résumé PDF still says +33% (TODO).
+- Added (Han, same day): add-to-cart sessions ending in a purchase 12.2% → 15.0% (+23%; Shopify `sessions_that_completed_checkout ÷ sessions_with_cart_additions`, 189/1,550 → 204/1,359; cart rate 2.33% both windows). PDP Conversion section + `llms.txt`.

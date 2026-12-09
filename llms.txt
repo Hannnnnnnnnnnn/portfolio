@@ -84,7 +84,7 @@ Decisions worth reading:
 Results (two five-week windows, pre/post, not a controlled experiment):
 mobile search CTR 7.47% → 10.14%; dead click rate 1.5% → 0.7%; overall
 conversion 0.284% → 0.349%. The conversion gain came from completion, not
-volume — sessions that reached checkout and finished it went 20.8% → 25.3%.
+volume — sessions that reached checkout and finished it went 20.8% → 25.3%; add-to-cart sessions ending in a purchase went 12.2% → 15.0%.
 
 What he refuses to claim: add-to-cart. The same metric reads +26%, +7%, or
 −44% depending on the window, because product drops drive it far harder than
