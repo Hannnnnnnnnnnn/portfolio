@@ -476,6 +476,29 @@ sync() {
     <p><strong>It appeared in a third of the new header&rsquo;s mobile product-page visits, and was tapped in 0.04% of the sessions that saw it.</strong> The main button, for comparison, was used in 3.7% of product-page sessions. On desktop no one who saw it tapped it. The tracking had been checked on a real iPhone before launch, and a tap counts once, so this is not a counting gap.</p>
     <p>So the lift is real enough to ship on, but not for the reason I designed for. Practically every add to cart went through the main button. The feature the hypothesis rested on, and the one <a href="#decision-3">Decision 03</a> calls closest to revenue, didn&rsquo;t carry it.</p>
 
+    <h3 class="h-minor">So what did carry it? A second read</h3>
+    <p>In December I went back to the same events with one question: if not the pinned button, then what? On a phone the live header scrolls away, so on a product page it can only be used near the top. The new header stays. Header use on a product page is the closest thing this test has to the floating bar at work.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Mobile product-page sessions that, on a product page&hellip;</th><th scope="col">Live header</th><th scope="col">New header</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          <tr><td>Opened the cart</td><td>1.39%</td><td>2.17%</td><td><strong>+57%</strong></td></tr>
+          <tr><td>Opened the menu</td><td>11.1%</td><td>12.8%</td><td>+15%</td></tr>
+          <tr><td>Opened search</td><td>1.36%</td><td>1.75%</td><td>+29%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Mobile visitors who viewed a product page, then added to cart</th><th scope="col">Live header</th><th scope="col">New header</th><th scope="col">p</th></tr></thead>
+        <tbody>
+          <tr><td>After using the header on a product page</td><td>7.5%</td><td>11.0%</td><td>0.03</td></tr>
+          <tr><td>Without using it</td><td>1.94%</td><td>1.84%</td><td>0.72</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>All of the lift sits with visitors who used the header on a product page.</strong> Everyone else added to cart at the same rate in both arms. I read that as the bar staying in reach &mdash; cart, search and menu one tap away halfway down a product page &mdash; rather than the glass or the pinned button. It is a reading, not a proof. The arms were random, but who reaches for the header is not, and the most engaged visitors may simply use it more. The events carry no scroll position, so I can&rsquo;t confirm the bar was floating at the moment it was used. These are visitor-level funnels over full days only, so they don&rsquo;t match the session rates above; use them for where the lift came from, not how big it was.</p>
+
     <h3 class="h-minor">Desktop: fewer menu clicks, more product visits</h3>
     <div class="table-wrap">
       <table>
@@ -504,12 +527,13 @@ sync() {
     <p>Every interval overlaps, and Shopify&rsquo;s own summary calls the test inconclusive: &ldquo;not enough evidence to detect a difference&rdquo;. That summary reads all sessions on every device; the primary metric was mobile product-page sessions only, and that is where the difference shows. Orders were too few to judge conversion, as planned; nothing dropped that the rule would roll back on. <strong>By the rule set before launch &mdash; mobile up, desktop above its floor, guardrails steady &mdash; the new header ships.</strong></p>
 
     <h3>What I can&rsquo;t claim</h3>
-    <p><strong>Which change did it.</strong> The menu button, the glass and the floating bar ship as one variant. The test rules out the sticky add to cart as the source of the mobile lift, but it can&rsquo;t say which of the rest earned it.</p>
+    <p><strong>Which change did it.</strong> The menu button, the glass and the floating bar ship as one variant. The test rules out the sticky add to cart as the source of the mobile lift. The second read points at the header staying on screen, but only among visitors who chose to use it; a test that changes that one thing is what would settle it.</p>
     <p><strong>How big it is.</strong> The 90% interval runs from +0.08 to +1.01 points, roughly +3% to +32%. The direction is solid; the size is not, and I&rsquo;d quote the range, not the 17%.</p>
     <p><strong>A before and after.</strong> Both arms sit above the 2.40% baseline, which was measured another way and was already rising before the test. Only the comparison between the arms counts.</p>
 
     <h2 id="next">6 &middot; What&rsquo;s next</h2>
     <p><strong>Decide the sticky add to cart on its own evidence.</strong> It is the one part the test put a number on, and the number is close to zero. Before keeping, redesigning or removing it, I&rsquo;m watching new-header recordings for why a visible buy button goes untapped.</p>
+    <p><strong>Test the bar on its own.</strong> Same glass and same menu in both arms; in one the header stays, in the other it scrolls away. That is the one change the second read points at, and the only way to turn the reading into a result.</p>
     <p><strong>Combination navigation stays on the shelf.</strong> Two or three labels beside the menu button were the fix for a desktop cost that showed up in menu use but not in reaching products. A longer read could still find a smaller one.</p>
     <p><strong>A system preference for less glass.</strong> <code>prefers-reduced-transparency</code> lets people who have turned transparency down get an opaque header. Chromium supports it; Safari doesn&rsquo;t yet.</p>
 

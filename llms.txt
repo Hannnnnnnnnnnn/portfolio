@@ -51,7 +51,11 @@ The sticky add to cart appeared in a third of mobile product-page visits and
 was tapped in 0.04% of the sessions that saw it; nearly every add to cart
 went through the main button. The variant shipped three changes at once, so
 the test cannot say which one earned the lift, and he quotes the 90% range
-(about +3% to +32%) rather than the 17%. Store counts are left out of the
+(about +3% to +32%) rather than the 17%. A December re-read of the same events
+points at the header staying on screen: mobile visitors who used the header on
+a product page added to cart 7.5% → 11.0%, while those who did not held flat
+(1.94% → 1.84%). He presents it as a reading, not proof, and names the test
+that would isolate it. Store counts are left out of the
 case on purpose; every figure is a rate.
 
 ### 01 — PDP Revamp

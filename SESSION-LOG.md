@@ -248,3 +248,11 @@ Source: the leadership year-in-review deck re-check (Figma `826EqFSMdWvb53jTSrgG
 - Unchanged and confirmed: conversion 0.284% → 0.349% (+23%), cart rate flat, after window ~12% lighter. Clarity figures (scroll, dead clicks) can't be re-queried.
 - Not done: résumé PDF still says +33% (TODO).
 - Added (Han, same day): add-to-cart sessions ending in a purchase 12.2% → 15.0% (+23%; Shopify `sessions_that_completed_checkout ÷ sessions_with_cart_additions`, 189/1,550 → 204/1,359; cart rate 2.33% both windows). PDP Conversion section + `llms.txt`.
+
+## 2026-12-09 — Header Revamp: second read (what carried the mobile lift)
+
+GA4 re-analysis (script kept outside the repo; property 417022100, `ab_test = header_revamp_2026_10`, full days 10-24..11-11, mobile):
+- Sessions with a product-page view, events fired on a product page: cart open 1.39% → 2.17% (p < 0.001), menu open 11.1% → 12.8% (p ≈ 0.001), search open 1.36% → 1.75% (p ≈ 0.05).
+- Funnels (visitors, `run_funnel_report`, closed): PDP view → header use on PDP → `pdp_atc_click`: 7.5% → 11.0% (p ≈ 0.03); PDP view → ATC without prior header use (direct funnel minus header funnel): 1.94% → 1.84% (p ≈ 0.72). The whole lift sits with header users.
+- Caveats written into the case: not causal (header use self-selected), no scroll position in the events, visitor-level/full-day figures don't match session rates.
+- Case: new "So what did carry it? A second read" subsection, "Which change did it" and "What's next" (isolating test) updated; `llms.txt` updated. Counts left out per the rates-only rule.
