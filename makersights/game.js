@@ -11,45 +11,51 @@ const CONFIG = {
   firstItem: 1.5, nextItem: 2, retryItem: 1.5, hintAfter: 2,
   // High enough that a full jump (93px) can't sail over an item. / 최고 점프(93px)로도 아이템을 넘어가지 않는 높이.
   itemHeights: [80, 86, 82, 88], bob: 3, bobPeriod: 1.2,
-  collectPause: 0.55,  // sneaker changes before the popup / 팝업 전에 운동화가 바뀌는 시간
+  collectPause: 0.55,  // hero changes before the popup / 팝업 전에 캐릭터가 바뀌는 시간
   openGuard: 350,      // ms, a mashed jump must not close a new popup / 연타가 새 팝업을 닫지 않게
   closeGuard: 0.3,     // s, the closing input must not become a jump / 닫기 입력이 점프가 되지 않게
 };
 
-const PAPER = '#f7f7f7', INK = '#535353', SOFT = '#acacac', SHOE = '#f2512c', COBALT = '#2a4bd7';
+const PAPER = '#f7f7f7', INK = '#535353', SOFT = '#acacac', HERO = '#f2512c', COBALT = '#2a4bd7';
 
 /* ---------- SPRITES ---------- */
-// o outline · u upper · a accent · l lace · t toe · s midsole · g outsole · d collar · h light · k shade · e eye
-// o 외곽선 · u 갑피 · a 포인트 · l 끈 · t 앞코 · s 중창 · g 밑창 · d 신발 입구 · h 밝은 면 · k 그늘 · e 눈
-const SHOE_MAP = [
-  '...oooooooo.................',
-  '..oddddddddo................',
-  '..ouhhhuuuuuo...............',
-  '..oahuuuuuulluo.............',
-  '..oahuuuuuuuuuoo............',
-  '..oahuuuuuulluuuo...........',
-  '..oauuuuuuuuuuuuuoo.........',
-  '..oauuuuuuuulluhhuuoo.......',
-  '..oauuuuuuuuuuuuuhhuuooo....',
-  '..oaauuuaaauuuueeuuuhuuuoo..',
-  '..oaauuaaaaauuueeuuuuutttto.',
-  '..oaaukkaaaaauuuuuuuutttttto',
-  '..oaakkkkaaaaakkkkkkktttttto',
-  '.oooooooooooooooooooooooooo.',
-  '.ossssssssssssssssssssssssso',
-  '.osssssssssssssssssssssssso.',
-  '.oggggggggggggggggggggggggo.',
-  '..oooooooooooooooooooooooo..',
+// H for Han. o outline · u face · a side · h light · k shade · f frame · e lens · w glint
+// Han의 H. o 외곽선 · u 앞면 · a 옆면 · h 밝은 면 · k 그늘 · f 안경테 · e 렌즈 · w 반짝임
+const HERO_MAP = [
+  '...oooooooooo....oooooooooo.',
+  '..oohhhhhhhho...oohhhhhhhho.',
+  '.ooahuuuuuuuo..ooahuuuuuuuo.',
+  '.oaahuuuuuuuo..oaahuuuuuuuo.',
+  '.oaaffffffffffffffffffffffff',
+  '.oaafeewweeeeeffffeewweeeeef',
+  '.oaafewweeeeeefoafewweeeeeef',
+  '.oaafeeeeeeeeefoafeeeeeeeeef',
+  '.oaaffeeeeeeeffoaffeeeeeeeff',
+  '.oaahfffffffff.oaafffffffff.',
+  '.oaahuuuuuuuooooaahuuuuuuuo.',
+  '.oaauuuuuuuuuuuuuuuuuuuuuuo.',
+  '.oaauuuuuuuuuuuuuuuuuuuuuuo.',
+  '.oaauuuuuuuuuuuuuuuuuuuuuuo.',
+  '.oaauuuuuuuukkkkkkuuuuuuuuo.',
+  '.oaauuuuuuuuaaaaaauuuuuuuuo.',
+  '.oaauuuuuuuuaaaaaauuuuuuuuo.',
+  '.oaauuuuuuuuooooaauuuuuuuuo.',
+  '.oaauuuuuuuuo..oaauuuuuuuuo.',
+  '.oaakkkkkkkko..oaakkkkkkkko.',
+  '.oaakkkkkkkko..oaakkkkkkkko.',
+  '.oaaaaaaaaaoo..oaaaaaaaaaoo.',
+  '.oaaaaaaaaoo...oaaaaaaaaoo..',
+  '.oooooooooo....oooooooooo...',
 ];
-// Five stages, one per answer: sketch, line, colour, materials, finished.
-// 답변마다 한 단계씩: 스케치, 선화, 색, 소재, 완성.
+// Five stages, one per answer: sketch, line, colour, depth, finished.
+// 답변마다 한 단계씩: 스케치, 선화, 색, 입체, 완성.
 const flat = (c) => ({ u: c, h: c, k: c });
 const STAGES = [
-  { o: '#8a8a8a', e: '#8a8a8a', sketch: true },
-  { o: INK, e: INK, l: INK },
-  { o: INK, e: '#2b2b2b', l: '#fff', ...flat(SHOE) },
-  { o: INK, e: '#2b2b2b', l: '#fff', ...flat(SHOE), a: COBALT, t: '#ffd2a6', s: '#fff', g: '#c58a4a', d: '#8d2a14' },
-  { o: '#2b2b2b', e: '#2b2b2b', l: '#fff', u: SHOE, h: '#ff8e6b', k: '#c93a18', a: COBALT, t: '#ffd2a6', s: '#fff', g: '#c58a4a', d: '#8d2a14' },
+  { o: '#8a8a8a', f: '#8a8a8a', sketch: true },
+  { o: INK, f: INK },
+  { o: INK, f: '#2b2b2b', e: INK, w: INK, ...flat(HERO) },
+  { o: INK, f: '#2b2b2b', e: INK, w: INK, ...flat(HERO), a: COBALT },
+  { o: '#2b2b2b', f: '#1c1c1c', e: '#1c1c1c', w: '#fff', u: HERO, h: '#ff9a7a', k: '#c93a18', a: COBALT },
 ];
 
 // Items: o outline · m main · w light · x detail / 아이템: o 외곽선 · m 본색 · w 밝은 면 · x 세부
@@ -143,13 +149,13 @@ function bake(map, palette) {
   const g = c.getContext('2d');
   map.forEach((row, y) => [...row].forEach((ch, x) => {
     if (ch === '.') return;
-    if (palette.sketch && ch === 'o' && (x + y) % 4 === 0) return; // broken pencil line / 끊긴 연필선
+    if (palette.sketch && 'of'.includes(ch) && (x + y) % 4 === 0) return; // broken pencil line / 끊긴 연필선
     g.fillStyle = palette[ch] || '#fff';
     g.fillRect(x, y, 1, 1);
   }));
   return c;
 }
-const shoes = STAGES.map((p) => bake(SHOE_MAP, p));
+const heroes = STAGES.map((p) => bake(HERO_MAP, p));
 const itemsGrey = ITEMS.map((i) => bake(i.map, { o: INK, ...GREY }));
 const itemsColour = ITEMS.map((i) => bake(i.map, { o: '#2b2b2b', ...i.colours }));
 const cloud = bake(CLOUD, { o: '#cfcfcf' });
@@ -174,7 +180,7 @@ addEventListener('DOMContentLoaded', () => {
   const debug = new URLSearchParams(location.search).has('debug');
 
   /* ---------- State ---------- */
-  const SHOE_W = 28, SHOE_H = SHOE_MAP.length, LEGS = 12, SIGN_W = 156;
+  const HERO_W = 28, HERO_H = HERO_MAP.length, LEGS = 9, SIGN_W = 156;
   let W = 480, K = 2;
   const game = { state: 'title', got: 0, scroll: 0, clock: 0, listed: false, opened: [] };
   const runner = { x: 64, y: 0, vy: 0, buffer: 0, lock: 0 };
@@ -188,7 +194,7 @@ addEventListener('DOMContentLoaded', () => {
     Object.assign(runner, { y: 0, vy: 0, buffer: 0, lock: 0 });
     Object.assign(item, { on: false, misses: 0, timer: Infinity });
     Object.assign(flag, { on: false, timer: Infinity });
-    sign.x = runner.x + SHOE_W + 24;
+    sign.x = runner.x + HERO_W + 24;
     updateHud();
   }
   function updateHud() { hud.textContent = `Answers ${game.got}/${answers.length}`; }
@@ -253,7 +259,7 @@ addEventListener('DOMContentLoaded', () => {
     if ((flag.timer -= dt) <= 0) { flag.on = true; flag.x = W + 4; flag.timer = Infinity; }
     if (flag.on) {
       flag.x -= move;
-      if (flag.x <= runner.x + SHOE_W + 12) { game.state = 'arrive'; pause = 0.9; }
+      if (flag.x <= runner.x + HERO_W + 12) { game.state = 'arrive'; pause = 0.9; }
     }
   }
   function fall(dt) {
@@ -266,7 +272,7 @@ addEventListener('DOMContentLoaded', () => {
     const s = itemsGrey[game.got], wave = calm.matches ? 0 : Math.sin(game.clock / CONFIG.bobPeriod * Math.PI * 2) * CONFIG.bob;
     return { x: item.x, y: Math.round(CONFIG.ground - CONFIG.itemHeights[game.got] - s.height / 2 + wave), w: s.width, h: s.height };
   }
-  function runnerBox() { return { x: runner.x, y: CONFIG.ground - LEGS - SHOE_H - runner.y, w: SHOE_W, h: SHOE_H + LEGS }; }
+  function runnerBox() { return { x: runner.x, y: CONFIG.ground - LEGS - HERO_H - runner.y, w: HERO_W, h: HERO_H + LEGS }; }
   function touching() {
     const a = runnerBox(), b = itemBox(); // runner 2px smaller, item 4px larger / 러너는 2px 작게, 아이템은 4px 크게
     return a.x + 2 < b.x + b.w + 4 && a.x + a.w - 2 > b.x - 4 && a.y + 2 < b.y + b.h + 4 && a.y + a.h - 2 > b.y - 4;
@@ -298,12 +304,12 @@ addEventListener('DOMContentLoaded', () => {
     game.state = 'popup';
     game.opened.push(i + 1);
     finishing = false;
-    show(answers[i], [picture(itemsColour[i], 2), picture(shoes[i + 1], 3)], 'Continue');
+    show(answers[i], [picture(itemsColour[i], 2), picture(heroes[i + 1], 3)], 'Continue');
   }
   function openClosing() {
     game.state = 'finish';
     finishing = true;
-    show(closing, shoes.map((s) => picture(s, 2)), 'Play again');
+    show(closing, heroes.map((s) => picture(s, 2)), 'Play again');
   }
   const guarded = () => performance.now() - shownAt < CONFIG.openGuard;
   popup.addEventListener('keydown', (e) => {
@@ -363,7 +369,7 @@ addEventListener('DOMContentLoaded', () => {
     canvas.style.height = canvas.height / dpr + 'px';
     canvas.style.marginLeft = Math.max(0, offset) + 'px';
     runner.x = W < 360 ? 32 : 64;
-    if (game.state === 'title') sign.x = runner.x + SHOE_W + 24;
+    if (game.state === 'title') sign.x = runner.x + HERO_W + 24;
     render(0);
   }
   const snap = (v) => Math.round(v * K) / K;
@@ -420,16 +426,16 @@ addEventListener('DOMContentLoaded', () => {
   function drawRunner(ahead, G) {
     const x = runner.x, air = runner.y > 0, going = game.state === 'running';
     const y = snap(runner.y + (air && going ? runner.vy * ahead : 0));
-    const foot = G - Math.max(0, y), top = foot - LEGS - SHOE_H;
+    const foot = G - Math.max(0, y), top = foot - LEGS - HERO_H;
     const step = Math.floor(game.scroll / 26) % 2;
     const bounce = going && !air && step ? 1 : 0;
     const leg = STAGES[game.got].o;
-    const L = (lx, len, fx) => { rect(leg, lx, foot - LEGS, 2, len); rect(leg, fx, foot - LEGS + len - 2, 5, 2); };
-    if (air) { L(x + 8, 7, x + 8); L(x + 18, 9, x + 18); }
-    else if (!going) { L(x + 8, LEGS, x + 8); L(x + 18, LEGS, x + 18); }
-    else if (step) { L(x + 8, 6, x + 4); L(x + 18, LEGS, x + 18); }
-    else { L(x + 8, LEGS, x + 8); L(x + 18, 6, x + 14); }
-    ctx.drawImage(shoes[game.got], x, top + bounce);
+    const L = (lx, len, fx) => { rect(leg, lx, foot - LEGS, 3, len); rect(leg, fx, foot - LEGS + len - 2, 6, 2); };
+    if (air) { L(x + 6, 5, x + 6); L(x + 20, 7, x + 20); }
+    else if (!going) { L(x + 6, LEGS, x + 6); L(x + 20, LEGS, x + 20); }
+    else if (step) { L(x + 6, 5, x + 3); L(x + 20, LEGS, x + 20); }
+    else { L(x + 6, LEGS, x + 6); L(x + 20, 5, x + 17); }
+    ctx.drawImage(heroes[game.got], x, top + bounce);
   }
   function drawFlag(x, G) {
     rect(INK, x, G - 92, 3, 92);
@@ -444,7 +450,7 @@ addEventListener('DOMContentLoaded', () => {
     const f = Math.min(3, Math.floor((1 - pause / CONFIG.collectPause) * 5)), r = 8 + f * 5, size = 4 - f;
     for (let i = 0; i < 8; i++) {
       const a = i * Math.PI / 4;
-      rect(i % 2 ? COBALT : SHOE, Math.round(burst.x + Math.cos(a) * r - size / 2), Math.round(burst.y + Math.sin(a) * r - size / 2), size, size);
+      rect(i % 2 ? COBALT : HERO, Math.round(burst.x + Math.cos(a) * r - size / 2), Math.round(burst.y + Math.sin(a) * r - size / 2), size, size);
     }
   }
   let fps = 0;

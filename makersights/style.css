@@ -1,10 +1,9 @@
-/* Standalone page: grey pixel world, the sneaker is the only colour.
-   독립 페이지: 회색 픽셀 세계에서 운동화만 색을 가진다. */
+/* Standalone page: grey pixel world, the H is the only colour.
+   독립 페이지: 회색 픽셀 세계에서 H만 색을 가진다. */
 :root {
   --paper: #f7f7f7;
   --ink: #535353;
   --soft: #acacac; /* shapes only, never text / 도형 전용, 글자에는 쓰지 않음 */
-  --shoe: #f2512c;
   --cobalt: #2a4bd7;
   --pixel: "Silkscreen", ui-monospace, monospace;
 }

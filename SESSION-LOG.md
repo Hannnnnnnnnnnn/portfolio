@@ -260,13 +260,13 @@ GA4 re-analysis (script kept outside the repo; property 417022100, `ab_test = he
 ## 2026-12-16 — Runner game (unlisted page)
 
 **Done** (branch `feature/runner-game`, not pushed)
-- A one-minute runner game as a standalone, `noindex` page: vanilla JS + Canvas 2D, no build step, linked from nowhere. Own look on purpose (not `DESIGN-SYSTEM.md`): grey pixel world, the sneaker is the only thing that gains colour, one stage per answer (sketch, line, colour, materials, finished).
+- A one-minute runner game as a standalone, `noindex` page: vanilla JS + Canvas 2D, no build step, linked from nowhere. Own look on purpose (not `DESIGN-SYSTEM.md`): grey pixel world, the runner, an H in sunglasses (for Han; was a sneaker), is the only thing that gains colour, one stage per answer (sketch, line, colour, depth, finished).
 - The answers live once in the HTML. Popups clone them; the skip list and the no-JS page are the same nodes.
 - Answer 3 holds a small insight card (range, why, correct it, undo). Its data is made up and labelled so.
 - `tools/runnercheck.mjs` plays the game on desktop and phone and checks the rules (order, misses, focus, jump window, long frames, no JS, reduced motion).
 
 **Changed from the plan, and why**
-- Item height 55–70 → 80–88 px: a full jump (93 px) sailed over the lower items. The jump window is now one gap-free 571 ms.
+- Item height 55–70 → 80–88 px: a full jump (93 px) sailed over the lower items. The jump window is now one gap-free 607 ms.
 - The view width flexes (480 logical px on desktop, 292 on phones) so a logical pixel is always a whole number of device pixels.
 - A popup ignores input for its first 350 ms, so a mashed jump can't close it.
 - No coyote time (there are no ledges) and no obstacles.
