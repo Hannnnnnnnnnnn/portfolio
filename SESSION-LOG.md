@@ -256,3 +256,19 @@ GA4 re-analysis (script kept outside the repo; property 417022100, `ab_test = he
 - Funnels (visitors, `run_funnel_report`, closed): PDP view → header use on PDP → `pdp_atc_click`: 7.5% → 11.0% (p ≈ 0.03); PDP view → ATC without prior header use (direct funnel minus header funnel): 1.94% → 1.84% (p ≈ 0.72). The whole lift sits with header users.
 - Caveats written into the case: not causal (header use self-selected), no scroll position in the events, visitor-level/full-day figures don't match session rates.
 - Case: new "So what did carry it? A second read" subsection, "Which change did it" and "What's next" (isolating test) updated; `llms.txt` updated. Counts left out per the rates-only rule.
+
+## 2026-12-16 — Runner game (unlisted page)
+
+**Done** (branch `feature/runner-game`, not pushed)
+- A one-minute runner game as a standalone, `noindex` page: vanilla JS + Canvas 2D, no build step, linked from nowhere. Own look on purpose (not `DESIGN-SYSTEM.md`): grey pixel world, the sneaker is the only thing that gains colour, one stage per answer (sketch, line, colour, materials, finished).
+- The answers live once in the HTML. Popups clone them; the skip list and the no-JS page are the same nodes.
+- Answer 3 holds a small insight card (range, why, correct it, undo). Its data is made up and labelled so.
+- `tools/runnercheck.mjs` plays the game on desktop and phone and checks the rules (order, misses, focus, jump window, long frames, no JS, reduced motion).
+
+**Changed from the plan, and why**
+- Item height 55–70 → 80–88 px: a full jump (93 px) sailed over the lower items. The jump window is now one gap-free 571 ms.
+- The view width flexes (480 logical px on desktop, 292 on phones) so a logical pixel is always a whole number of device pixels.
+- A popup ignores input for its first 350 ms, so a mashed jump can't close it.
+- No coyote time (there are no ledges) and no obstacles.
+
+**Next**: Han reviews, then push. The résumé PDF it links to still says "+51% scroll depth" as a plain win, which Answer 3 calls inflated (see `TODO.md`, résumé PDF).

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Why MakerSights? — Han Kim</title>
+<meta name="description" content="A one-minute runner game. Jump to collect my answers.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
+<link rel="stylesheet" href="style.css">
+<!-- Blocking on purpose: it marks <html class="js"> before first paint. If it fails to load, the answers stay visible.
+     일부러 동기 로드: 첫 페인트 전에 <html class="js">를 붙인다. 로드에 실패하면 답변 목록이 그대로 보인다. -->
+<script src="game.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <p class="top__name">Han Kim</p>
+  <nav aria-label="Links">
+    <a href="../">Portfolio</a>
+    <a href="../assets/Hanbyoul-Kim-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main id="main">
+  <h1>Why MakerSights?</h1>
+  <p class="lead js-only">Jump to collect my answers.</p>
+
+  <div class="bar js-only">
+    <button type="button" class="btn" id="skip">Skip to answers</button>
+    <p class="hud" id="hud">Answers 0/4</p>
+  </div>
+
+  <div class="stage js-only" id="stage">
+    <canvas id="game" tabindex="0" role="img" aria-label="Runner game. Jump to collect four answers."></canvas>
+    <p class="tap">Tap to jump</p>
+  </div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+  <!-- The only copy of the answers. The popups clone these articles.
+       답변 문구는 여기 한 번만 쓴다. 팝업은 이 article을 복제해서 보여준다. -->
+  <section class="answers" id="answers" aria-label="Answers" tabindex="-1">
+    <article data-answer>
+      <p class="count">Answer 1 of 4</p>
+      <h2>I found design through data</h2>
+      <p>I started doing research at Atacz, a small bag brand where I'm the only UX/UI designer. That's where I found what I enjoy most: make a hypothesis, design for it, then test it. I redesigned our store's header and ran a three-week A/B test, with the rules set before launch. On mobile product pages, the add-to-cart rate rose 17%.</p>
+      <p class="note">The 90% range is about +3% to +32%. Three changes shipped together, so I can't say which one did it.</p>
+      <p class="note"><a href="../product/header-revamp/" target="_blank" rel="noopener">Read the case study<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </article>
+
+    <article data-answer>
+      <p class="count">Answer 2 of 4</p>
+      <h2>You run that loop for whole product lines</h2>
+      <p>MakerSights helps brands decide what to make, before anything gets made. That's the same loop of hypothesis, design, and testing, at the scale of a product line. I want to work on that loop every day.</p>
+    </article>
+
+    <article data-answer>
+      <p class="count">Answer 3 of 4</p>
+      <h2>Trust is a design problem</h2>
+      <p>Even honest numbers can mislead. After I redesigned our product page, scroll depth rose 51%. But the page also got about four times shorter, so that number was inflated. I reported both. An AI insight needs the same care. Try this one:</p>
+      <div class="insight" data-insight>
+        <p class="insight__label">Sample insight. Data made up for this game.</p>
+        <div aria-live="polite">
+          <div data-when="first">
+            <p class="insight__claim">Shoppers prefer the low-top.</p>
+            <div class="range" style="--from:58;--to:71" aria-hidden="true"><i></i></div>
+            <p class="insight__range">58–71% chose it</p>
+          </div>
+          <div data-when="corrected" hidden>
+            <p class="insight__claim">Too close to call for runners.</p>
+            <div class="range range--wide" style="--from:44;--to:63" aria-hidden="true"><i></i></div>
+            <p class="insight__range">44–63% chose it</p>
+            <p>Ask more real runners before you decide.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Why?</summary>
+          <p>240 synthetic respondents and 60 real shoppers. The real shoppers were less sure.</p>
+        </details>
+        <div class="insight__fix js-only">
+          <span>Correct it</span>
+          <button type="button" class="chip" data-correct>This line is only for runners</button>
+          <button type="button" class="chip" data-undo hidden>Undo</button>
+        </div>
+      </div>
+    </article>
+
+    <article data-answer>
+      <p class="count">Answer 4 of 4</p>
+      <h2>I already write rules for people and AI</h2>
+      <p>My portfolio has a design system file and an llms.txt. Both are written so a person or an AI tool can follow them. I build with Claude Code every day. At MakerSights, the design system feeds the tools your engineers and agents use. That's the system I want to own.</p>
+    </article>
+
+    <article data-closing>
+      <h2>Thanks for playing</h2>
+      <p>I'd love to bring this way of working to MakerSights as your product designer.</p>
+      <ul class="links">
+        <li><a href="mailto:hanbyoul.kim91@gmail.com">hanbyoul.kim91@gmail.com</a></li>
+        <li><a href="../" target="_blank" rel="noopener">Portfolio<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="../assets/Hanbyoul-Kim-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">I made this game with Claude Code.<span class="js-only"> Click, tap, or press Space to jump.</span></footer>
+
+<dialog id="popup" aria-labelledby="popup-title">
+  <div class="pop__art" id="popup-art" aria-hidden="true"></div>
+  <div class="pop__body" id="popup-body"></div>
+  <button type="button" class="btn btn--solid" id="popup-go">Continue</button>
+</dialog>
+</body>
+</html>
