@@ -259,7 +259,7 @@ GA4 re-analysis (script kept outside the repo; property 417022100, `ab_test = he
 
 ## 2026-12-16 — Runner game (unlisted page)
 
-**Done** (branch `feature/runner-game`, not pushed)
+**Done** (merged to `main` and pushed after Han's review)
 - A one-minute runner game as a standalone, `noindex` page: vanilla JS + Canvas 2D, no build step, linked from nowhere. Own look on purpose (not `DESIGN-SYSTEM.md`): grey pixel world, the runner, an H in sunglasses (for Han; was a sneaker), is the only thing that gains colour, one stage per answer (sketch, line, colour, depth, finished).
 - The answers live once in the HTML. Popups clone them; the skip list and the no-JS page are the same nodes.
 - Answer 3 holds a small insight card (range, why, correct it, undo). Its data is made up and labelled so.
@@ -271,4 +271,4 @@ GA4 re-analysis (script kept outside the repo; property 417022100, `ab_test = he
 - A popup ignores input for its first 350 ms, so a mashed jump can't close it.
 - No coyote time (there are no ledges) and no obstacles.
 
-**Next**: Han reviews, then push. The résumé PDF it links to still says "+51% scroll depth" as a plain win, which Answer 3 calls inflated (see `TODO.md`, résumé PDF).
+**Next**: play it on a real phone. The résumé PDF it links to still says "+51% scroll depth" as a plain win, which Answer 3 calls inflated (see `TODO.md`, résumé PDF).
