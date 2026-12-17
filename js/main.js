@@ -127,8 +127,9 @@ if (repelEls.length && !reduced && matchMedia('(pointer: fine)').matches) {
 // and modifier/middle clicks navigate as normal; a clip that hasn't started within 1.5s gives up.
 // Clip: 320×720, transparent (WebM VP9 alpha for Chrome/Firefox, HEVC alpha for WebKit); the
 // fingertip sits at (143,165) when the press lands, 1.27s in.
+const HAND_ON = false; // hidden for now (Han, 2026-12-17); true brings it back / 당분간 숨김, true 로 바꾸면 다시 나온다
 const handCards = document.querySelectorAll('a.card');
-if (handCards.length && !reduced && matchMedia('(pointer: fine)').matches && !sessionStorage.getItem('hand-shown')) { // desktop only: phones skip it (Han, 2026-12-04)
+if (HAND_ON && handCards.length && !reduced && matchMedia('(pointer: fine)').matches && !sessionStorage.getItem('hand-shown')) { // desktop only: phones skip it (Han, 2026-12-04)
   const TIP_X = 143, TIP_Y = 165, CLIP_H = 720, RATE = 1.4, PRESS = 1270 / RATE, AFTER = 220; // ms; press lands 1.27s into the clip at 1×
   const base = new URL('../assets/video/hand-press', document.currentScript.src);
   const hand = document.createElement('video');
