@@ -108,9 +108,10 @@ def build():
         html = html.replace('Under%20300%20words.', 'Under%20300%20words.%20Answer%20in%20Korean.')
         html = html.replace('<html lang="en">', '<html lang="ko">')
         html = relink(html, d)
-        # the switch points back to English / 언어 전환 링크는 영어로 돌아간다
+        # only the Korean pages carry a language link; English does not advertise /ko/ (Han, 2026-12-29) / 언어 링크는 한국어 페이지에만 넣는다
         back = posixpath.relpath('/' + d, '/ko/' + d) + '/'
-        html = re.sub(r'<a class="link-fade" data-lang[^>]*>[^<]*</a>', f'<a class="link-fade" data-lang href="{back}" lang="en" hreflang="en">EN</a>', html)
+        html, n = re.subn(r'(\n *)(</div>\s*</nav>)', lambda m: f'{m[1]}  <a class="link-fade" data-lang href="{back}" lang="en" hreflang="en">EN</a>{m[1]}{m[2]}', html, count=1)
+        assert n == 1, f'{page}: no <nav> to put the EN link in'
         html = html.replace(f'content="{SITE}{d}"', f'content="{SITE}ko/{d}"')
         html = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{SITE}ko/{d}">', html)
         css = posixpath.relpath('/css/ko.css', '/ko/' + d)
