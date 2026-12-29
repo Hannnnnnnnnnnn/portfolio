@@ -17,3 +17,7 @@ main.case .prose :is(h1, h3) { max-width: 38rem; }
    Reading text only: 1.55 was set for English, and Korean outlets with serif body text measured 1.74–1.85 */
 main.case .prose :is(p:not([class]), section > ol > li), .about-bio, .about-gap, .t-body:not(cite), .t-body p { line-height: 1.75; }
 main.case .demo p:not([class]) { line-height: inherit; }
+/* Try it 상자 안은 스토어 재현 부분까지 전부 고딕; 코드만 고정폭 (Han, 2026-12-29) /
+   everything inside a Try it box is the sans, store replicas included; only code stays monospaced */
+main.case .demo { --shop: var(--mono); --serif: var(--mono); font-family: var(--mono); }
+main.case .demo__controls { font-size: max(var(--label), 14px); }  /* 휴대폰 라벨 12px 은 누르는 글자로 작다 / the 12px phone label is too small to tap */

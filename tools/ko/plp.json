@@ -127,7 +127,7 @@
  "<strong>But scroll depth is a percentage of page length, and the redesigned page is 9.5% longer</strong> with the counter and banners added. The same percentage of a longer page means more actual scrolling. Corrected for length, <strong>actual scroll distance rose 9.4%</strong>, at a 0.06% noise probability. Scroll accumulates on every session, not only on the ones that click, so it is the metric this exposure level had enough data to settle &mdash; and it settles in the same direction as the click-through result.": "<strong>하지만 스크롤 깊이는 페이지 길이에 대한 비율이고, 새 페이지는</strong> 카운터와 배너가 더해져 <strong>9.5% 더 깁니다.</strong> 더 긴 페이지에서 같은 비율이면 실제로는 더 많이 내려간 것입니다. 길이를 보정하면 <strong>실제 스크롤 거리는 9.4% 늘었고</strong>, 우연일 확률은 0.06%입니다. 스크롤은 클릭한 세션만이 아니라 모든 세션에서 쌓입니다. 그래서 이 정도 노출로도 결론을 낼 수 있었던 지표이고, 방향도 클릭률과 같습니다.",
  "Measured": "측정 자료",
  "Clarity scroll heatmaps, original beside redesign. Scroll the frame.": "Clarity 스크롤 히트맵, 기존과 새 디자인. 틀 안을 스크롤할 수 있습니다.",
- "Read two ways &mdash; try it": "두 가지로 읽기 &mdash; 직접 해 보기",
+ "Read two ways &mdash; try it": "두 가지로 읽기 &mdash; Try it",
  "Same number, two conclusions. Toggle the view.": "같은 숫자, 두 가지 결론. 보기를 바꿔 비교할 수 있습니다.",
  "Redesign<br>page 9.5% longer": "새 디자인<br>9.5% 더 긴 페이지",
  "Scroll depth is a share of page length. Nothing appears to have changed.": "스크롤 깊이는 페이지 길이에 대한 비율입니다. 바뀐 것이 없어 보입니다.",

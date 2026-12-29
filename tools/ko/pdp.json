@@ -49,7 +49,7 @@
  "<strong>In hindsight, that&rsquo;s what should have shipped first.</strong> Removing it outright was the faster call and it stopped the inconsistency immediately, but it also discarded working signal on the products that had it.": "<strong>돌아보면, 처음부터 이렇게 내야 했습니다.</strong> 통째로 빼는 편이 더 빨랐고 들쭉날쭉한 모습도 바로 사라졌지만, 리뷰가 있던 상품의 쓸모 있는 신호까지 함께 버렸습니다.",
  "Before": "개편 전",
  "The review block as it rendered on the old template. Scroll the frame.": "기존 템플릿의 리뷰 영역입니다. 프레임 안을 스크롤할 수 있습니다.",
- "After &mdash; try it": "개편 후 &middot; 직접 해 보기",
+ "After &mdash; try it": "개편 후 &middot; Try it",
  "Switch the product: with reviews the row renders, without them nothing does.": "상품을 바꿔 보면, 리뷰가 있을 때만 한 줄이 나타나고 없으면 아무것도 나오지 않습니다.",
  "Details": "=",
  "A distinctive knit construction that creates a bold, sculptural silhouette, finished with signature binding details and a contrast lining.": "=",
