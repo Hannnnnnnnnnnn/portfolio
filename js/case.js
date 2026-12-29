@@ -116,10 +116,10 @@ run(() => {
     $("[data-cta]").disabled = n === 0 && !preorder;
     $("[data-copy]").hidden = !preorder;
     $("[data-why]").textContent = KO
-      ? n > 0 ? "재고가 " + n + "개 있어서 약속할 일이 없어요."
-        : policy === "deny" ? "이 옵션은 재고 0 이후 판매가 꺼져 있어요."
-        : preorder ? where + " 예약 여부가 ‘예’라서, 페이지가 기다릴 기간을 말할 수 있어요."
-        : "재고 0 이후 판매는 켜져 있지만, " + where + " 예약 여부가 ‘아니요’예요."
+      ? n > 0 ? "재고가 " + n + "개 있어 약속할 일이 없습니다."
+        : policy === "deny" ? "이 옵션은 재고 0 이후 판매가 꺼져 있습니다."
+        : preorder ? where + " 예약 여부가 ‘예’이므로, 페이지가 기다릴 기간을 말할 수 있습니다."
+        : "재고 0 이후 판매는 켜져 있지만, " + where + " 예약 여부가 ‘아니요’입니다."
       : n > 0
       ? n + " in stock, so the promise never comes up."
       : policy === "deny"
@@ -144,10 +144,10 @@ run(() => {
   if (!demo) return;
   const VIEW = {
     pct: { old: [99.9, "37.74%"], new: [100, "37.76%"],
-      note: KO ? "스크롤 깊이는 페이지 길이에 대한 비율이에요. 바뀐 게 없어 보여요."
+      note: KO ? "스크롤 깊이는 페이지 길이에 대한 비율입니다. 바뀐 것이 없어 보입니다."
         : "Scroll depth is a share of page length. Nothing appears to have changed." },
     abs: { old: [91.4, KO ? "기준" : "baseline"], new: [100, "+9.4%"],
-      note: KO ? "새 페이지는 9.5% 더 길어요. 같은 비율이면 실제로는 더 많이 내려간 거예요."
+      note: KO ? "새 페이지는 9.5% 더 깁니다. 같은 비율이면 실제로는 더 많이 내려간 것입니다."
         : "The redesigned page is 9.5% longer. The same share is more scrolling." },
   };
   const render = () => {
