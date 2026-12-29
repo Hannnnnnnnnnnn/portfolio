@@ -15,5 +15,5 @@ body, main.case { word-break: keep-all; overflow-wrap: break-word; }  /* not `an
 main.case .prose :is(h1, h3) { max-width: 38rem; }
 /* 읽는 본문만 넓힌다: 1.55 는 영어 기준이고, 명조 본문을 쓰는 한국 매체는 1.74~1.85 였다 (Han, 2026-12-29) /
    Reading text only: 1.55 was set for English, and Korean outlets with serif body text measured 1.74–1.85 */
-main.case .prose :is(p:not([class]), section > ol > li), .about-bio, .about-gap { line-height: 1.75; }
+main.case .prose :is(p:not([class]), section > ol > li), .about-bio, .about-gap, .t-body:not(cite), .t-body p { line-height: 1.75; }
 main.case .demo p:not([class]) { line-height: inherit; }

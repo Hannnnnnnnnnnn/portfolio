@@ -13,7 +13,9 @@ import json, os, posixpath, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = {'home': '', 'visual': 'visual/', 'about': 'about/', 'header-revamp': 'product/header-revamp/',
-         'preorder': 'product/preorder/', 'pdp': 'product/pdp/'}
+         'preorder': 'product/preorder/', 'pdp': 'product/pdp/', 'plp': 'product/plp/', 'ai': 'ai/',
+         'atacz-holiday': 'atacz-holiday/', 'kits-bf': 'kits-bf/', 'kits-invest': 'kits-invest/', 'others': 'others/',
+         'god-of-war': 'god-of-war/'}
 SITE = 'https://hannnnnnnnnnnn.github.io/portfolio/'
 FONTS = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'
 INLINE = {'strong', 'em', 'b', 'i', 'code', 'br', 'sup', 'sub', 'a'}

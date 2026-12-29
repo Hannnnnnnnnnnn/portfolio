@@ -144,9 +144,11 @@ run(() => {
   if (!demo) return;
   const VIEW = {
     pct: { old: [99.9, "37.74%"], new: [100, "37.76%"],
-      note: "Scroll depth is a share of page length. Nothing appears to have changed." },
-    abs: { old: [91.4, "baseline"], new: [100, "+9.4%"],
-      note: "The redesigned page is 9.5% longer. The same share is more scrolling." },
+      note: KO ? "스크롤 깊이는 페이지 길이에 대한 비율이에요. 바뀐 게 없어 보여요."
+        : "Scroll depth is a share of page length. Nothing appears to have changed." },
+    abs: { old: [91.4, KO ? "기준" : "baseline"], new: [100, "+9.4%"],
+      note: KO ? "새 페이지는 9.5% 더 길어요. 같은 비율이면 실제로는 더 많이 내려간 거예요."
+        : "The redesigned page is 9.5% longer. The same share is more scrolling." },
   };
   const render = () => {
     const v = VIEW[demo.querySelector("[name='scrollview']:checked").value];
