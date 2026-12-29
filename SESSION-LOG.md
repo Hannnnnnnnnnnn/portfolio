@@ -285,6 +285,7 @@ GA4 re-analysis (script kept outside the repo; property 417022100, `ab_test = he
 - Second wording pass (Han approved): 33 more, mostly metaphors copied from English, e.g. menu "상자" → "패널", "게이트" → "검증 단계", "대가" → "부작용".
 - Third wording pass (Han approved): 42 places, read against the rules of humanizer-ko (GitHub IsaacEryn/humanizer-ko, 2660fa6; not installed). Mostly repeated "A가 아니라 B" and pages that "say" things. Two were errors from the earlier bulk replace, live for a short time: "드로어으로", "알고 트레이드오프.".
 - Han: apply these rules to every Korean translation from now on.
+- Compared with the English sentence by sentence (Han approved): 21 fixes, 10 of them meaning that had drifted, e.g. words the English does not have ("곧", "가장 먼저"), "priority" read as order, a lost "my own". On `ai/` the Korean claims less than the English ("ensured maximum engagement"); the English could follow it.
 
 **Next**
 - [ ] Safari and a real phone: MaruBuri loading, Try it buttons.
