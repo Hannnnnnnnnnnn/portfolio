@@ -117,9 +117,9 @@ run(() => {
     $("[data-copy]").hidden = !preorder;
     $("[data-why]").textContent = KO
       ? n > 0 ? "재고가 " + n + "개 있어 약속할 일이 없습니다."
-        : policy === "deny" ? "이 옵션은 재고 0 이후 판매가 꺼져 있습니다."
+        : policy === "deny" ? "이 옵션은 품절 후 계속 판매가 꺼져 있습니다."
         : preorder ? where + " 예약 여부가 ‘예’이므로, 페이지가 기다릴 기간을 말할 수 있습니다."
-        : "재고 0 이후 판매는 켜져 있지만, " + where + " 예약 여부가 ‘아니요’입니다."
+        : "품절 후 계속 판매는 켜져 있지만, " + where + " 예약 여부가 ‘아니요’입니다."
       : n > 0
       ? n + " in stock, so the promise never comes up."
       : policy === "deny"

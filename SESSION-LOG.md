@@ -280,7 +280,8 @@ GA4 re-analysis (script kept outside the repo; property 417022100, `ab_test = he
 - Type (Han): MaruBuri for Hangul, Pretendard for labels, body line-height 1.75. Everything inside a Try it box is Pretendard, store replicas included; only code stays monospaced (`css/ko.css`).
 - Voice (Han): plain 합니다체. The first version was 해요체 and was rewritten. Headings are short phrases. The "Try it" label stays in English.
 - No Korean link in the English menu (Han); the Korean pages carry an EN link. `makersights/` and `product/header/` are left out (noindex).
-- Final review: numbers, percentages and links compared with the English text; all 13 live pages opened at 390 and 1280 (no overflow, no failed requests, no script errors); terms unified ("말할 수 없는 것", "단독 담당") and six lines brought closer to the English.
+- Final review: numbers, percentages and links compared with the English text; all 13 live pages opened at 390 and 1280 (no overflow, no failed requests, no script errors); terms unified ("주장할 수 없는 것", "단독").
+- Wording pass (Han approved the list): 27 literal translations replaced, e.g. "감수한 점" → "트레이드오프", "재고 0 이후 판매" → "품절 후 계속 판매", back-click rate → "빠른 이탈 비율". "투자자의 날" stays (Han).
 
 **Next**
 - [ ] Safari and a real phone: MaruBuri loading, Try it buttons.
