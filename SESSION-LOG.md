@@ -283,6 +283,8 @@ GA4 re-analysis (script kept outside the repo; property 417022100, `ab_test = he
 - Final review: numbers, percentages and links compared with the English text; all 13 live pages opened at 390 and 1280 (no overflow, no failed requests, no script errors); terms unified ("주장할 수 없는 것", "단독").
 - Wording pass (Han approved the list): 27 literal translations replaced, e.g. "감수한 점" → "트레이드오프", "재고 0 이후 판매" → "품절 후 계속 판매", back-click rate → "빠른 이탈 비율". "투자자의 날" stays (Han).
 - Second wording pass (Han approved): 33 more, mostly metaphors copied from English, e.g. menu "상자" → "패널", "게이트" → "검증 단계", "대가" → "부작용".
+- Third wording pass (Han approved): 42 places, read against the rules of humanizer-ko (GitHub IsaacEryn/humanizer-ko, 2660fa6; not installed). Mostly repeated "A가 아니라 B" and pages that "say" things. Two were errors from the earlier bulk replace, live for a short time: "드로어으로", "알고 트레이드오프.".
+- Han: apply these rules to every Korean translation from now on.
 
 **Next**
 - [ ] Safari and a real phone: MaruBuri loading, Try it buttons.
@@ -291,4 +293,5 @@ GA4 re-analysis (script kept outside the repo; property 417022100, `ab_test = he
 
 **Lessons**
 - Say which pages are not translated yet before deploying; the first six went live without that.
+- After a bulk word replace, check the particles (로/으로, 은/는) and read the whole sentence again.
 - Changing 해요체 to 합니다체 takes more than the endings: join the choppy sentences and drop the explaining tone.
