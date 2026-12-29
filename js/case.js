@@ -10,6 +10,8 @@ const run = (fn) => {
   catch (e) { console.error("[portfolio]", e); document.documentElement.classList.remove("js"); }
 };
 
+/* 한국어 페이지(/ko/)는 같은 파일을 쓴다 / the Korean pages share this file */
+const KO = document.documentElement.lang === "ko";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ── 2. 스크롤 진입 리빌 ──
@@ -106,14 +108,19 @@ run(() => {
     const market = val("market");
     // 두 마켓의 플래그를 동시에 보여주고, 마켓 토글은 어느 쪽을 읽을지만 고른다
     // Both markets' flags stay visible; the market toggle only picks which one is read.
-    const where = market === "CA" ? "Canada" : "US";
+    const where = KO ? (market === "CA" ? "캐나다" : "미국") : market === "CA" ? "Canada" : "US";
     const optedIn = val("preorder_" + market.toLowerCase()) === "true";
     const policy = val("policy"), n = +val("stock");
     const preorder = n === 0 && policy === "continue" && optedIn;
     $("[data-cta]").textContent = n > 0 ? "Add to cart" : preorder ? "Pre-order now" : "Sold out";
     $("[data-cta]").disabled = n === 0 && !preorder;
     $("[data-copy]").hidden = !preorder;
-    $("[data-why]").textContent = n > 0
+    $("[data-why]").textContent = KO
+      ? n > 0 ? "재고가 " + n + "개 있어서 약속할 일이 없어요."
+        : policy === "deny" ? "이 옵션은 재고 0 이후 판매가 꺼져 있어요."
+        : preorder ? where + " 예약 여부가 ‘예’라서, 페이지가 기다릴 기간을 말할 수 있어요."
+        : "재고 0 이후 판매는 켜져 있지만, " + where + " 예약 여부가 ‘아니요’예요."
+      : n > 0
       ? n + " in stock, so the promise never comes up."
       : policy === "deny"
         ? "Selling past zero is turned off for this variant."
@@ -339,8 +346,8 @@ run(() => {
   document.querySelectorAll(".demo__stage--devs .devcol").forEach((col) => {
     const phone = col.cloneNode(true);
     phone.querySelector(".dev").classList.remove("dev--desk");
-    phone.querySelector(".devcol__name").textContent = "Phone";
-    phone.querySelectorAll("[aria-label]").forEach((el) => el.setAttribute("aria-label", el.getAttribute("aria-label").replace(/desktop$/, "phone")));
+    phone.querySelector(".devcol__name").textContent = KO ? "휴대폰" : "Phone";
+    phone.querySelectorAll("[aria-label]").forEach((el) => el.setAttribute("aria-label", el.getAttribute("aria-label").replace(/desktop$/, "phone").replace(/데스크톱$/, "휴대폰")));
     col.after(phone);
     if (!reduce) phone.querySelectorAll("video[autoplay]").forEach((v) => v.play().catch(() => {}));
   });

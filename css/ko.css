@@ -1,0 +1,19 @@
+/* 한국어 페이지(/ko/)에만 붙는다. 한글 글꼴·줄바꿈·자간만 다루고 나머지는 영어 페이지와 같다 /
+   Loaded on the Korean pages (/ko/) only: Hangul fonts, line breaks and tracking. Everything else is shared with the English pages */
+/* 마루부리(네이버, OFL): 네이버 CSS 는 굵기마다 이름이 달라 <strong> 이 굵어지지 않아서 직접 묶는다 /
+   MaruBuri (Naver, OFL): Naver's own CSS names each weight separately, so <strong> would not turn bold; grouped here */
+@font-face { font-family: 'MaruBuri'; font-weight: 400 500; font-display: swap; src: url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'MaruBuri'; font-weight: 600 900; font-display: swap; src: url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format('woff2'); }
+:root {
+  --serif: 'Source Serif 4', 'MaruBuri', 'AppleMyungjo', Georgia, serif;
+  --mono: 'Pretendard Variable', 'Apple SD Gothic Neo', sans-serif;  /* labels / 라벨 */
+}
+main.case code { font-family: 'Source Code Pro', 'Pretendard Variable', monospace; }  /* code stays monospaced / 코드는 고정폭 유지 */
+/* 단어 중간에서 끊지 않는다; 긴 영어·코드만 예외 / never break inside a Korean word; only long Latin or code may */
+body, main.case { word-break: keep-all; overflow-wrap: break-word; }  /* not `anywhere`: it let table cells break "1.39%" / `anywhere` 는 표 안의 숫자까지 끊는다 */
+/* 진술문 제목의 폭은 영어 길이에 맞춰 있어 한글이 두 줄로 쪼개졌다 / the statement headings' measure was set for English and split short Korean lines */
+main.case .prose :is(h1, h3) { max-width: 38rem; }
+/* 읽는 본문만 넓힌다: 1.55 는 영어 기준이고, 명조 본문을 쓰는 한국 매체는 1.74~1.85 였다 (Han, 2026-12-29) /
+   Reading text only: 1.55 was set for English, and Korean outlets with serif body text measured 1.74–1.85 */
+main.case .prose :is(p:not([class]), section > ol > li), .about-bio, .about-gap { line-height: 1.75; }
+main.case .demo p:not([class]) { line-height: inherit; }

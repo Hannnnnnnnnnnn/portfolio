@@ -40,7 +40,7 @@ for (const p of pages) {
     blankNoRel: [...document.querySelectorAll('a[target=_blank]')].filter(a => !/noopener/.test(a.rel)).length,
     outlineKilled: [...document.styleSheets].some(s => { try { return [...s.cssRules].some(r => /outline:\s*(none|0)/.test(r.cssText)); } catch { return false; } }),
   }));
-  say(res.status() === 200 && r.lang === 'en' && r.title && r.h1 === 1 && !r.imgNoAlt && r.skip && !r.linksNoName && !r.blankNoRel && !r.outlineKilled,
+  say(res.status() === 200 && r.lang === (p.startsWith('ko/') ? 'ko' : 'en') && r.title && r.h1 === 1 && !r.imgNoAlt && r.skip && !r.linksNoName && !r.blankNoRel && !r.outlineKilled,
     `${p}: status ${res.status()} lang=${r.lang} h1=${r.h1} title="${r.title}" imgs-without-alt=${r.imgNoAlt} skip-link=${r.skip} unnamed-links=${r.linksNoName} blank-without-noopener=${r.blankNoRel} outline-removed=${r.outlineKilled}`);
   await page.close();
 }
